@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{CLINIC_NAME}}</title>
+  <style>
+    :root { --primary: {{PRIMARY_COLOR}}; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Microsoft YaHei", sans-serif; color: #243746; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--primary); color: #fff; padding: 16px 0; }
+    header .container { display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: #fff; text-decoration: none; margin-left: 18px; white-space: nowrap; }
+    section { padding: 56px 0; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .card { border: 1px solid #e3edf0; border-radius: 12px; padding: 20px; }
+    footer { background: #17303c; color: #cfe0e6; padding: 28px 0; text-align: center; }
+    @media (max-width: 900px) { nav a { margin-left: 10px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <strong>{{CLINIC_NAME}}</strong>
+      <nav><a href="#services">服务项目</a><a href="#booking">预约挂号</a><a href="#about">关于我们</a></nav>
+    </div>
+  </header>
+  <main>
+    <section><div class="container"><h1>{{CLINIC_NAME}}</h1><p>电话：{{PHONE}} · 地址：{{ADDRESS}} · 营业时间：{{HOURS}}</p></div></section>
+    <section id="services"><div class="container"><h2>服务项目</h2><div class="card-grid" id="serviceCards"></div></div></section>
+    <section id="booking"><div class="container"><h2>预约挂号</h2><form id="bookingForm"><input id="bName" placeholder="姓名"><button type="button" id="bookingSubmit">提交预约</button></form><p id="bookingMsg"></p></div></section>
+    <section id="about"><div class="container"><h2>关于我们</h2><p>本模板仅用于起点，完整功能请基于仓库 index.html v11 扩展。</p></div></section>
+  </main>
+  <footer><div class="container">{{CLINIC_NAME}} · {{PHONE}} · v1</div></footer>
+  <script>
+    const services = ['体检', '疫苗', '诊疗', '口腔', '美容', '急诊'];
+    const list = document.getElementById('serviceCards');
+    services.forEach(name => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.textContent = name;
+      list.appendChild(card);
+    });
+    document.getElementById('bookingSubmit').addEventListener('click', () => {
+      const msg = document.getElementById('bookingMsg');
+      const name = document.getElementById('bName').value.trim();
+      msg.textContent = name ? '预约已提交（演示）：' + name : '请填写姓名';
+    });
+  </script>
+</body>
+</html>

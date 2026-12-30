@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暖爪宠物医院 · 用心守护每一个小生命</title>
+  <style>
+    :root {
+      --primary: #2bb6a8;
+      --primary-dark: #1f9287;
+      --accent: #ff8a65;
+      --text: #2d3e50;
+      --text-light: #6b7c8d;
+      --bg: #f7fbfb;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(43, 182, 168, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* 导航栏 */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      z-index: 100;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      max-width: 1240px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .logo .paw { font-size: 26px; }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-shrink: 0; }
+    .nav-links a { font-size: 14px; color: var(--text); transition: color .2s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a.btn { padding: 9px 18px; font-size: 14px; }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 24px;
+      border-radius: 30px;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary); color: #fff; }
+    .menu-toggle { display: none; font-size: 26px; background: none; border: none; cursor: pointer; }
+
+    /* Hero 区 */
+    .hero {
+      background: linear-gradient(135deg, #e8f8f5 0%, #f0fbf6 50%, #fff4ec 100%);
+      padding: 90px 0 100px;
+      overflow: hidden;
+    }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .hero-text { flex: 1; }
+    .hero-text h1 {
+      font-size: 46px;
+      line-height: 1.25;
+      margin-bottom: 20px;
+      color: #254b47;
+    }
+    .hero-text h1 span { color: var(--primary); }
+    .hero-text p {
+      font-size: 18px;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 220px;
+      line-height: 1;
+      filter: drop-shadow(0 20px 25px rgba(43, 182, 168, .25));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    /* 通用标题 */
+    .section { padding: 80px 0; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title h2 { font-size: 34px; color: #254b47; margin-bottom: 12px; }
+    .section-title p { color: var(--text-light); font-size: 16px; }
+
+    /* 服务卡片 */
+    .services { background: var(--white); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .card {
+      background: var(--bg);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform .25s, box-shadow .25s;
+      border: 2px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: rgba(43, 182, 168, .2);
+    }
+    .card .icon {
+      font-size: 48px;
+      width: 90px;
+      height: 90px;
+      line-height: 90px;
+      margin: 0 auto 20px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 20px; margin-bottom: 10px; color: #254b47; }
+    .card p { color: var(--text-light); font-size: 15px; }
+
+    /* 关于我们 */
+    .about-inner { display: flex; align-items: center; gap: 60px; }
+    .about-visual {
+      flex: 1;
+      font-size: 200px;
+      text-align: center;
+      background: linear-gradient(135deg, #e8f8f5, #fff4ec);
+      border-radius: 24px;
+      padding: 40px;
+    }
+    .about-text { flex: 1; }
+    .about-text h2 { font-size: 34px; color: #254b47; margin-bottom: 18px; }
+    .about-text p { color: var(--text-light); margin-bottom: 16px; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .feature { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+    .feature .check {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+
+    /* 预约表单 */
+    .booking { background: linear-gradient(135deg, #2bb6a8, #1f9287); color: #fff; }
+    .booking .section-title h2 { color: #fff; }
+    .booking .section-title p { color: rgba(255,255,255,.85); }
+    .form-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px;
+      max-width: 760px;
+      margin: 0 auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,.15);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 14px; color: var(--text); font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 12px 14px;
+      border: 1.5px solid #dfe8e8;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color .2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-submit { text-align: center; margin-top: 24px; }
+    .form-submit .btn { padding: 13px 46px; font-size: 16px; }
+    #formMsg { margin-top: 14px; color: var(--primary-dark); font-weight: 600; display: none; }
+
+    /* 页脚 */
+    footer { background: #233b3a; color: rgba(255,255,255,.75); padding: 50px 0 24px; }
+    .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; margin-bottom: 30px; }
+    .footer-col h4 { color: #fff; margin-bottom: 14px; font-size: 16px; }
+    .footer-col p, .footer-col a { font-size: 14px; line-height: 2; display: block; }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 20px;
+      font-size: 13px;
+    }
+
+    /* 洗护预约 */
+    .grooming { background: var(--white); }
+    .package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 36px; }
+    .package-card {
+      background: var(--bg);
+      border: 3px solid transparent;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .package-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .package-card.selected { border-color: var(--primary); background: #eefaf8; }
+    .package-card .pkg-icon { font-size: 44px; margin-bottom: 12px; }
+    .package-card h3 { font-size: 20px; margin-bottom: 8px; color: #254b47; }
+    .package-card .pkg-desc { font-size: 14px; color: var(--text-light); min-height: 44px; }
+    .package-card .pkg-price { font-size: 28px; font-weight: 700; color: var(--accent); margin-top: 12px; }
+    .package-card .pkg-price small { font-size: 14px; font-weight: 400; color: var(--text-light); }
+
+    .grooming-form-wrap { max-width: 760px; margin: 0 auto; background: var(--bg); border-radius: 20px; padding: 36px; }
+    .pay-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 24px; border-top: 2px dashed #dfe8e8; }
+    .pay-total { font-size: 17px; }
+    .pay-total strong { font-size: 30px; color: var(--accent); }
+
+    /* 支付弹窗 */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55);
+      z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 20px; padding: 32px; max-width: 420px; width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3); text-align: center;
+    }
+    .modal-box h3 { font-size: 22px; margin-bottom: 6px; color: #254b47; }
+    .modal-sub { color: var(--text-light); font-size: 14px; margin-bottom: 20px; }
+    .pay-methods { display: flex; gap: 14px; margin-bottom: 18px; }
+    .pay-method {
+      flex: 1; padding: 14px 8px; border: 2px solid #e0e8e8; border-radius: 12px;
+      cursor: pointer; font-size: 15px; font-weight: 600; transition: all .2s;
+    }
+    .pay-method.selected { border-color: var(--primary); background: #eefaf8; }
+    .pay-amount { font-size: 40px; font-weight: 700; color: var(--accent); margin: 14px 0; }
+    .pay-input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #dfe8e8; border-radius: 10px;
+      font-size: 15px; text-align: center; letter-spacing: 8px; margin-bottom: 16px; outline: none;
+    }
+    .pay-input:focus { border-color: var(--primary); }
+    .modal-note { font-size: 12px; color: #999; margin-top: 16px; }
+    .order-result { display: none; }
+    .order-result.show { display: block; }
+    .success-icon { font-size: 60px; margin-bottom: 10px; }
+    .order-info { background: var(--bg); border-radius: 12px; padding: 16px; text-align: left; font-size: 14px; line-height: 2; margin: 16px 0; }
+
+    /* 管理员密钥区 */
+    .admin { background: #233b3a; color: rgba(255,255,255,.85); }
+    .admin .section-title h2 { color: #fff; }
+    .admin .section-title p { color: rgba(255,255,255,.65); }
+    .admin-box { max-width: 760px; margin: 0 auto; background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 32px; }
+    .key-row { display: flex; gap: 12px; }
+    .key-row input { flex: 1; padding: 12px 14px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.08); color: #fff; font-size: 15px; outline: none; }
+    .key-row input:focus { border-color: var(--primary); }
+    .key-msg { margin-top: 12px; font-size: 14px; min-height: 20px; }
+    .key-msg.error { color: #ff8a65; }
+    .key-msg.ok { color: #5fe0c8; }
+    .admin-panel { display: none; margin-top: 24px; }
+    .admin-panel.show { display: block; }
+    .order-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .order-table th, .order-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .order-table th { color: #5fe0c8; font-weight: 600; }
+    .del-btn { background: transparent; color: #ff8a65; border: 1px solid #ff8a65;
+      border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; transition: all .2s; }
+    .del-btn:hover { background: #ff8a65; color: #fff; }
+    .order-empty { color: rgba(255,255,255,.6); text-align: center; padding: 24px 0; }
+    .admin-hint { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 16px; }
+
+    /* 养护问答 FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item { background: var(--bg); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+    .faq-q { width: 100%; padding: 18px 22px; text-align: left; background: none; border: none;
+      font-size: 16px; font-weight: 600; color: #254b47; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; font-family: inherit; }
+    .faq-q .faq-arrow { transition: transform .2s; color: var(--primary); }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 22px 18px; font-size: 15px; color: var(--text-light); line-height: 1.8; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* 订单查询 */
+    .track-box { max-width: 620px; margin: 0 auto; background: var(--bg);
+      border-radius: 18px; padding: 30px; }
+    .track-row { display: flex; gap: 12px; }
+    .track-row input { flex: 1; padding: 12px 14px; border: 1.5px solid #dfe8e8;
+      border-radius: 10px; font-size: 15px; outline: none; font-family: inherit; }
+    .track-row input:focus { border-color: var(--primary); }
+    .track-result { margin-top: 20px; display: none; }
+    .track-result.show { display: block; }
+    .track-card { background: #fff; border-radius: 12px; padding: 20px; border-left: 4px solid var(--primary); }
+    .track-status { display: inline-block; background: #e0f4f1; color: var(--primary-dark);
+      font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 12px; margin-bottom: 12px; }
+    .track-line { font-size: 14px; line-height: 2; color: var(--text); }
+    .track-error { color: #e57373; font-size: 14px; margin-top: 12px; }
+
+    /* 在线智能客服 */
+    .chat-fab { position: fixed; right: 24px; bottom: 24px; width: 60px; height: 60px;
+      border-radius: 50%; background: var(--primary); color: #fff; font-size: 28px;
+      border: none; cursor: pointer; box-shadow: 0 8px 24px rgba(43,182,168,.4);
+      z-index: 900; transition: transform .2s; }
+    .chat-fab:hover { transform: scale(1.08); }
+    .chat-panel { position: fixed; right: 24px; bottom: 96px; width: 340px; max-width: calc(100vw - 48px);
+      height: 440px; background: #fff; border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.2);
+      display: none; flex-direction: column; z-index: 900; overflow: hidden; }
+    .chat-panel.show { display: flex; }
+    .chat-head { background: var(--primary); color: #fff; padding: 14px 18px; font-weight: 600; font-size: 16px; }
+    .chat-head small { display: block; font-weight: 400; opacity: .85; font-size: 12px; margin-top: 2px; }
+    .chat-body { flex: 1; overflow-y: auto; padding: 16px; background: #f7fbfb; }
+    .chat-msg { margin-bottom: 12px; max-width: 85%; padding: 10px 14px; border-radius: 14px;
+      font-size: 14px; line-height: 1.6; word-break: break-word; }
+    .chat-msg.bot { background: #fff; color: var(--text); border: 1px solid #e8efef; }
+    .chat-msg.user { background: var(--primary); color: #fff; margin-left: auto; }
+    .chat-input-row { display: flex; border-top: 1px solid #e8efef; padding: 10px; gap: 8px; }
+    .chat-input-row input { flex: 1; padding: 10px 12px; border: 1.5px solid #dfe8e8;
+      border-radius: 20px; outline: none; font-size: 14px; font-family: inherit; }
+    .chat-input-row input:focus { border-color: var(--primary); }
+    .chat-send { background: var(--primary); color: #fff; border: none; border-radius: 20px;
+      padding: 0 18px; cursor: pointer; font-size: 14px; }
+
+    /* 回到顶部 */
+    .to-top { position: fixed; right: 24px; bottom: 96px; width: 44px; height: 44px;
+      border-radius: 50%; background: rgba(43,182,168,.9); color: #fff; font-size: 20px;
+      border: none; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.15);
+      display: none; z-index: 880; }
+    .to-top.show { display: block; }
+
+    /* 医院数据条 */
+    .stats { background: var(--white); border-bottom: 1px solid #eef3f3; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 36px 0; }
+    .stat-item { text-align: center; }
+    .stat-num { font-size: 34px; font-weight: 700; color: var(--primary); line-height: 1.2; }
+    .stat-label { font-size: 14px; color: var(--text-light); margin-top: 6px; }
+
+    /* 名医专家团 */
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .team-card { background: var(--bg); border-radius: 18px; padding: 30px 24px;
+      text-align: center; transition: transform .25s, box-shadow .25s; border: 2px solid transparent; }
+    .team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(43,182,168,.2); }
+    .team-avatar { font-size: 56px; margin-bottom: 12px; }
+    .team-card h3 { font-size: 19px; color: #254b47; margin-bottom: 4px; }
+    .team-title { font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
+    .team-card p { font-size: 14px; color: var(--text-light); }
+    .team-tags { margin-top: 14px; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .team-tag { font-size: 12px; background: #e0f4f1; color: var(--primary-dark);
+      padding: 3px 10px; border-radius: 12px; }
+    .team-meta { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #dfe8e8;
+      font-size: 12px; color: var(--text-light); line-height: 1.8; }
+
+    /* 就诊流程 */
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .step { background: var(--bg); border-radius: 16px; padding: 24px 16px; text-align: center; position: relative; }
+    .step-num { width: 40px; height: 40px; line-height: 40px; border-radius: 50%;
+      background: var(--primary); color: #fff; font-size: 18px; font-weight: 700;
+      margin: 0 auto 12px; }
+    .step h4 { font-size: 16px; color: #254b47; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+    /* 合作伙伴 */
+    .partners { background: var(--white); }
+    .partner-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .partner-card { background: var(--bg); border-radius: 14px; padding: 28px 18px;
+      text-align: center; border: 1px solid #e8efef; transition: transform .2s, box-shadow .2s; }
+    .partner-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .partner-icon { font-size: 40px; margin-bottom: 10px; }
+    .partner-name { font-size: 16px; font-weight: 600; color: #254b47; margin-bottom: 4px; }
+    .partner-type { font-size: 12px; color: var(--text-light); }
+    .partner-cat { grid-column: 1 / -1; font-size: 14px; font-weight: 600; color: var(--primary-dark);
+      margin-top: 12px; margin-bottom: -6px; }
+    .partner-cat:first-child { margin-top: 0; }
+
+    /* 客户口碑 */
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review-card { background: var(--white); border-radius: 16px; padding: 26px;
+      box-shadow: var(--shadow); border: 1px solid #eef3f3; }
+    .review-stars { color: #ffb74d; font-size: 16px; margin-bottom: 10px; }
+    .review-text { font-size: 14px; color: var(--text); line-height: 1.8; margin-bottom: 16px; }
+    .review-author { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-light); }
+    .review-avatar { width: 36px; height: 36px; border-radius: 50%; background: #e0f4f1;
+      display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .review-author strong { color: #254b47; display: block; }
+
+    /* 账号登录 */
+    .auth-area { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .auth-login-btn { background: var(--primary); color: #fff; border: none;
+      padding: 9px 18px; border-radius: 30px; font-size: 14px; cursor: pointer; font-family: inherit;
+      white-space: nowrap; transition: background .2s; }
+    .auth-login-btn:hover { background: var(--primary-dark); }
+    .auth-user { font-size: 14px; color: var(--primary-dark); font-weight: 600; white-space: nowrap; }
+    .auth-logout { background: transparent; color: var(--text-light); border: 1px solid #dfe8e8;
+      padding: 6px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; font-family: inherit;
+      white-space: nowrap; }
+    .auth-logout:hover { border-color: var(--primary); color: var(--primary); }
+
+    .auth-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55);
+      z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+    .auth-modal.show { display: flex; }
+    .auth-box { background: #fff; border-radius: 20px; padding: 32px; max-width: 380px; width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3); position: relative; }
+    .auth-close { position: absolute; right: 18px; top: 14px; background: none; border: none;
+      font-size: 24px; color: var(--text-light); cursor: pointer; }
+    .auth-box h3 { font-size: 22px; color: #254b47; margin-bottom: 6px; text-align: center; }
+    .auth-tabs { display: flex; gap: 8px; margin: 18px 0 20px; }
+    .auth-tab { flex: 1; padding: 9px; border: 1.5px solid #dfe8e8; border-radius: 10px;
+      background: none; font-size: 14px; cursor: pointer; font-family: inherit; color: var(--text-light); }
+    .auth-tab.active { border-color: var(--primary); color: var(--primary); font-weight: 600; background: #eefaf8; }
+    .auth-field { margin-bottom: 14px; }
+    .auth-field label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .auth-field input { width: 100%; padding: 11px 14px; border: 1.5px solid #dfe8e8;
+      border-radius: 10px; font-size: 15px; outline: none; font-family: inherit; }
+    .auth-field input:focus { border-color: var(--primary); }
+    .auth-submit { width: 100%; padding: 12px; margin-top: 6px; font-size: 15px; }
+    .auth-msg { margin-top: 12px; font-size: 14px; min-height: 20px; text-align: center; }
+    .auth-msg.error { color: #e57373; }
+    .auth-msg.ok { color: var(--primary-dark); }
+    .auth-hint { font-size: 12px; color: #999; text-align: center; margin-top: 14px; line-height: 1.7; }
+
+    /* 我的预约 */
+    .my-orders { display: none; }
+    .my-orders.show { display: block; }
+    .my-orders-box { max-width: 760px; margin: 0 auto; background: var(--bg); border-radius: 18px; padding: 30px; }
+    .my-order-item { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px;
+      border-left: 4px solid var(--primary); font-size: 14px; line-height: 1.9; }
+
+    /* 卡片点击跳转与在线问答 */
+    .clickable-card { cursor: pointer; }
+    .clickable-card:hover { border-color: var(--primary); box-shadow: var(--shadow); transform: translateY(-6px); }
+    .card-cta { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--primary); font-weight: 600; }
+    .package-card .card-cta { margin-top: 6px; }
+    .jump-highlight { animation: jumpPulse 1.2s ease; }
+    @keyframes jumpPulse {
+      0% { box-shadow: 0 0 0 0 rgba(43,182,168,.55); }
+      100% { box-shadow: 0 0 0 16px rgba(43,182,168,0); }
+    }
+    .qa-box { max-width: 860px; margin: 0 auto; background: var(--bg); border-radius: 20px; padding: 30px; }
+    .qa-quick { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .qa-quick button { background: #fff; border: 1.5px solid #d7eae7; color: var(--primary-dark);
+      border-radius: 20px; padding: 8px 16px; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .qa-quick button:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .qa-input-row { display: flex; gap: 10px; }
+    .qa-input-row input { flex: 1; padding: 12px 16px; border: 1.5px solid #dfe8e8;
+      border-radius: 24px; font-size: 15px; outline: none; font-family: inherit; }
+    .qa-input-row input:focus { border-color: var(--primary); }
+    .qa-tools { margin-top: 12px; text-align: right; }
+    .qa-tools button { background: none; border: none; color: var(--text-light); font-size: 13px;
+      cursor: pointer; font-family: inherit; }
+    .qa-tools button:hover { color: var(--primary); }
+    .qa-list { margin-top: 20px; max-height: 420px; overflow-y: auto; }
+    .qa-item { background: #fff; border-radius: 14px; padding: 16px 20px; margin-bottom: 12px;
+      border-left: 4px solid var(--primary); }
+    .qa-q { font-size: 15px; font-weight: 600; color: #254b47; margin-bottom: 6px; }
+    .qa-a { font-size: 14px; color: var(--text-light); line-height: 1.8; white-space: pre-wrap; }
+    .qa-empty { text-align: center; color: var(--text-light); font-size: 14px; padding: 18px 0; }
+    .faq-more { text-align: center; margin-top: 20px; font-size: 14px; }
+    .faq-more a { color: var(--primary); font-weight: 600; text-decoration: none; }
+
+    /* 就诊须知 / 时间表 / 荣誉 / 交通 / 知识库 */
+    .notice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .notice-card { background: var(--bg); border-radius: 16px; padding: 28px; }
+    .notice-card h3 { font-size: 18px; color: #254b47; margin-bottom: 14px; }
+    .notice-list { margin: 0; padding-left: 18px; }
+    .notice-list li { font-size: 14px; color: var(--text-light); line-height: 2; }
+    .schedule-wrap { max-width: 860px; margin: 0 auto; background: var(--bg); border-radius: 20px; padding: 30px; }
+    .schedule-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+    .schedule-table th, .schedule-table td { padding: 13px 16px; font-size: 14px; text-align: left;
+      border-bottom: 1px solid #eef3f3; }
+    .schedule-table thead th { background: var(--primary); color: #fff; font-weight: 600; }
+    .schedule-table tbody tr:hover { background: #f2faf8; }
+    .schedule-table td[rowspan] { font-weight: 600; color: var(--primary-dark); }
+    .schedule-note { text-align: center; font-size: 13px; color: var(--text-light); margin-top: 16px; }
+    .honor-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .honor-card { background: var(--bg); border-radius: 16px; padding: 26px 22px; text-align: center;
+      transition: transform .25s, box-shadow .25s; }
+    .honor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .honor-icon { font-size: 40px; margin-bottom: 12px; }
+    .honor-card h3 { font-size: 16px; color: #254b47; margin-bottom: 8px; }
+    .honor-card p { font-size: 13px; color: var(--text-light); line-height: 1.7; }
+    .knowledge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .knowledge-card { background: var(--bg); border-radius: 16px; padding: 24px 22px;
+      transition: transform .25s, box-shadow .25s; }
+    .knowledge-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .knowledge-card h3 { font-size: 16px; color: #254b47; margin-bottom: 10px; }
+    .knowledge-card p { font-size: 13px; color: var(--text-light); line-height: 1.8; margin-bottom: 6px; }
+
+    /* 个人中心 / 宠物档案 / 评价提交 / 管理员工具 */
+    .profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .profile-card { background: #fff; border-radius: 14px; padding: 24px; }
+    .profile-card h3 { font-size: 16px; color: #254b47; margin-bottom: 14px; }
+    .profile-card .form-group { margin-bottom: 12px; }
+    .profile-desc { font-size: 13px; color: var(--text-light); line-height: 1.8; margin-bottom: 14px; }
+    .profile-actions { display: flex; flex-direction: column; gap: 10px; }
+    .profile-danger { background: #e05b5b; }
+    .profile-danger:hover { background: #c94444; }
+    .pet-item { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px;
+      border-left: 4px solid var(--accent); font-size: 14px; line-height: 1.9; position: relative; }
+    .pet-item .pet-del { position: absolute; right: 16px; top: 14px; background: none; border: none;
+      color: #c0392b; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .admin-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .admin-tools select, .admin-tools input { padding: 9px 12px; border: 1.5px solid #dfe8e8;
+      border-radius: 10px; font-size: 13px; font-family: inherit; background: #fff; }
+    .admin-tools input { flex: 1; min-width: 160px; }
+    .admin-tool-btn { padding: 9px 16px; font-size: 13px; }
+    .review-form-box { max-width: 760px; margin: 40px auto 0; background: var(--bg);
+      border-radius: 20px; padding: 30px; }
+    .review-form-box h3 { font-size: 18px; color: #254b47; margin-bottom: 6px; }
+    .review-form-tip { font-size: 13px; color: var(--text-light); margin-bottom: 18px; }
+    .review-form { display: grid; gap: 12px; }
+    .review-form select, .review-form textarea { padding: 12px 16px; border: 1.5px solid #dfe8e8;
+      border-radius: 12px; font-size: 14px; font-family: inherit; background: #fff; }
+    .review-form textarea { min-height: 90px; resize: vertical; }
+
+    /* 深色模式 */
+    body.dark { --bg: #16282b; --text: #e6eef0; --text-light: #9fb4bb; --white: #1d3236; background: #101e20; color: #e6eef0; }
+    body.dark .card, body.dark .notice-card, body.dark .honor-card, body.dark .knowledge-card,
+    body.dark .review-card, body.dark .team-card, body.dark .package-card,
+    body.dark .schedule-wrap, body.dark .qa-box, body.dark .grooming-form-wrap,
+    body.dark .track-box, body.dark .admin-box, body.dark .my-orders-box,
+    body.dark .faq-item, body.dark .step { background: #1d3236; }
+    body.dark h1, body.dark h2, body.dark h3, body.dark h4, body.dark .card h3, body.dark .team-card h3,
+    body.dark .package-card h3, body.dark .notice-card h3, body.dark .knowledge-card h3 { color: #e6eef0; }
+    body.dark p, body.dark li { color: #9fb4bb; }
+    body.dark .section-title p, body.dark .booking .section-title p { color: rgba(230,238,240,.7); }
+    body.dark .schedule-table { background: #1d3236; }
+    body.dark .schedule-table td { border-color: #2a4347; }
+    body.dark .schedule-table tbody tr:hover { background: #23393d; }
+    body.dark .qa-item, body.dark .my-order-item, body.dark .chat-body { background: #223a3e; }
+    body.dark .qa-q { color: #e6eef0; }
+    body.dark input, body.dark select, body.dark textarea { background: #16282b; color: #e6eef0; border-color: #2a4347; }
+    body.dark .chat-panel { background: #1d3236; }
+    body.dark .chat-msg.bot { background: #223a3e; color: #e6eef0; border-color: #2a4347; }
+    body.dark .profile-card, body.dark .pet-item { background: #223a3e; }
+    body.dark .review-form-box { background: #1d3236; }
+    body.dark .review-form select, body.dark .review-form textarea,
+    body.dark .admin-tools select, body.dark .admin-tools input { background: #16282b; color: #e6eef0; border-color: #2a4347; }
+    body.dark footer { background: #0d1a1b; }
+    body.dark .hero { background: linear-gradient(135deg, #16302d 0%, #14302c 50%, #33261d 100%); }
+    .theme-btn { background: none; border: 1.5px solid #d7eae7; color: var(--text); border-radius: 20px;
+      padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: inherit; margin-right: 10px; white-space: nowrap; }
+    .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* 响应式 */
+    @media (max-width: 1200px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .partner-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .reviews { grid-template-columns: 1fr 1fr; }
+      .package-grid { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .notice-grid { grid-template-columns: 1fr; }
+      .honor-grid { grid-template-columns: 1fr 1fr; }
+      .knowledge-grid { grid-template-columns: 1fr 1fr; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .hero-text h1 { font-size: 36px; }
+      .hero-visual { font-size: 160px; }
+      .about-visual { font-size: 140px; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0;
+        background: #fff; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 10px 24px; box-shadow: var(--shadow); flex-shrink: 1; }
+      .nav-links.active { display: flex; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid #eef3f3; }
+      .nav-links a.btn { margin-top: 10px; text-align: center; border-bottom: none; }
+      .menu-toggle { display: block; }
+    }
+    @media (max-width: 650px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-inner, .about-inner { flex-direction: column; }
+      .hero-text h1 { font-size: 30px; }
+      .hero { padding: 60px 0; }
+      .about-visual { width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .package-grid { grid-template-columns: 1fr; }
+      .pay-bar { flex-direction: column; gap: 16px; }
+      .pay-methods { flex-direction: column; }
+      .team-grid { grid-template-columns: 1fr; }
+      .track-row { flex-direction: column; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .partner-grid { grid-template-columns: 1fr 1fr; }
+      .reviews { grid-template-columns: 1fr; }
+      .honor-grid { grid-template-columns: 1fr; }
+      .knowledge-grid { grid-template-columns: 1fr; }
+      .theme-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo"><span class="paw">🐾</span> 暖爪宠物医院</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#top">首页</a>
+        <a href="#services">服务项目</a>
+        <a href="#about">关于我们</a>
+        <a href="#booking">预约挂号</a>
+        <a href="#grooming">洗护预约</a>
+        <a href="#boarding">寄养服务</a>
+        <a href="#team">名医专家</a>
+        <a href="#notice">就诊须知</a>
+        <a href="#partners">合作伙伴</a>
+        <a href="#faq">养护问答</a>
+        <a href="#qa">在线问答</a>
+        <a href="#track">订单查询</a>
+        <a href="#admin">管理员</a>
+        <a href="#contact" class="btn">联系我们</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" aria-label="切换深色模式">🌙 深色</button>
+      <div class="auth-area" id="authArea">
+        <button class="auth-login-btn" id="openAuthBtn">登录 / 注册</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>用心守护<br>每一个<span>小生命</span></h1>
+          <p>专业、温柔、有爱的宠物医疗团队，为您的毛孩子提供全方位的健康检查与贴心照料，让陪伴更长久。</p>
+          <div class="hero-buttons">
+            <a href="#booking" class="btn">立即预约</a>
+            <a href="#services" class="btn btn-outline">了解服务</a>
+          </div>
+        </div>
+        <div class="hero-visual">🐶</div>
+      </div>
+    </section>
+
+    <!-- 医院数据 -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat-item"><div class="stat-num">11 年</div><div class="stat-label">专注宠物医疗</div></div>
+        <div class="stat-item"><div class="stat-num">38,000+</div><div class="stat-label">服务毛孩子</div></div>
+        <div class="stat-item"><div class="stat-num">12 位</div><div class="stat-label">执业名医专家</div></div>
+        <div class="stat-item"><div class="stat-num">99.2%</div><div class="stat-label">客户好评率</div></div>
+      </div>
+    </section>
+
+    <!-- 服务 -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>我们的服务项目</h2>
+          <p>覆盖预防、诊疗到养护的全链条宠物健康服务</p>
+        </div>
+        <div class="grid">
+          <div class="card clickable-card" data-service="常规体检" tabindex="0">
+            <div class="icon">🩺</div>
+            <h3>常规体检</h3>
+            <p>全面身体检查，早发现早预防，为爱宠建立专属健康档案。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="疫苗接种" tabindex="0">
+            <div class="icon">💉</div>
+            <h3>疫苗接种</h3>
+            <p>提供各类进口与国产疫苗，科学免疫，守护毛孩子健康。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="专科诊疗" tabindex="0">
+            <div class="icon">🔬</div>
+            <h3>专科诊疗</h3>
+            <p>内科、外科、皮肤科等多科室联合诊疗，精准判断病情。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="口腔护理" tabindex="0">
+            <div class="icon">🦷</div>
+            <h3>口腔护理</h3>
+            <p>洁牙、牙科检查与护理，让爱宠远离口腔疾病的困扰。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="美容洗护" tabindex="0">
+            <div class="icon">✂️</div>
+            <h3>美容洗护</h3>
+            <p>专业洗护与造型，温和细致，让毛孩子干净又神气。</p>
+            <span class="card-cta">点击去洗护预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="急诊救助" tabindex="0">
+            <div class="icon">🚑</div>
+            <h3>急诊救助</h3>
+            <p>24 小时应急值守，第一时间响应，为生命争取时间。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="寄养托管" tabindex="0">
+            <div class="icon">🏡</div>
+            <h3>寄养托管</h3>
+            <p>独立猫狗分区寄养，恒温环境、每日遛放与健康监测，主人出行也安心。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="康复训练" tabindex="0">
+            <div class="icon">🏃</div>
+            <h3>康复训练</h3>
+            <p>术后复健、水中跑步机与激光理疗，帮助毛孩子科学恢复运动机能。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="遗传病筛查" tabindex="0">
+            <div class="icon">🧬</div>
+            <h3>遗传病筛查</h3>
+            <p>基因检测与遗传病早筛，为繁育计划与日常养护提供科学依据。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="临终关怀" tabindex="0">
+            <div class="icon">🕯️</div>
+            <h3>临终关怀</h3>
+            <p>安宁疗护与舒缓照护，陪伴毛孩子有尊严地走完最后一程。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="行为矫正" tabindex="0">
+            <div class="icon">🎓</div>
+            <h3>行为矫正</h3>
+            <p>吠叫、拆家、攻击倾向等问题的行为评估与正向训练指导。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+          <div class="card clickable-card" data-service="营养咨询" tabindex="0">
+            <div class="icon">🥗</div>
+            <h3>营养咨询</h3>
+            <p>体况评估与科学配餐，处方粮选购指导，吃对才能更健康。</p>
+            <span class="card-cta">点击预约 →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="section" id="about">
+      <div class="container about-inner">
+        <div class="about-visual">🐱</div>
+        <div class="about-text">
+          <h2>关于暖爪</h2>
+          <p>暖爪宠物医院成立于 2015 年，是一家集医疗、预防、保健于一体的综合性宠物医院。我们拥有一支经验丰富、充满爱心的兽医团队。</p>
+          <p>我们相信，每一次诊疗都是一份信任的托付。让专业的技术与温柔的关怀相伴，陪伴每一个小家庭走得更远。</p>
+          <div class="features">
+            <div class="feature"><span class="check">✓</span> 资深兽医团队</div>
+            <div class="feature"><span class="check">✓</span> 先进医疗设备</div>
+            <div class="feature"><span class="check">✓</span> 透明合理收费</div>
+            <div class="feature"><span class="check">✓</span> 24 小时急诊</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 预约 -->
+    <section class="section booking" id="booking">
+      <div class="container">
+        <div class="section-title">
+          <h2>预约挂号</h2>
+          <p>填写信息，我们会尽快与您联系，为爱宠安排合适的就诊时间</p>
+        </div>
+        <form class="form-card" id="bookingForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">您的姓名</label>
+              <input type="text" id="name" name="name" placeholder="请输入姓名" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">联系电话</label>
+              <input type="tel" id="phone" name="phone" placeholder="请输入手机号" required>
+            </div>
+            <div class="form-group">
+              <label for="pet">宠物名字</label>
+              <input type="text" id="pet" name="pet" placeholder="例如：旺财" required>
+            </div>
+            <div class="form-group">
+              <label for="service">预约项目</label>
+              <select id="service" name="service" required>
+                <option value="">请选择项目</option>
+                <option>常规体检</option>
+                <option>疫苗接种</option>
+                <option>专科诊疗</option>
+                <option>口腔护理</option>
+                <option>美容洗护</option>
+                <option>急诊救助</option>
+                <option>寄养托管</option>
+                <option>康复训练</option>
+                <option>遗传病筛查</option>
+                <option>临终关怀</option>
+                <option>行为矫正</option>
+                <option>营养咨询</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="note">问题描述（选填）</label>
+              <textarea id="note" name="note" placeholder="简单描述爱宠的情况，方便我们提前准备"></textarea>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn">提交预约</button>
+            <p id="formMsg">✓ 预约信息已提交，我们会尽快联系您！</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 洗护预约 + 在线支付 -->
+    <section class="section grooming" id="grooming">
+      <div class="container">
+        <div class="section-title">
+          <h2>洗护预约 · 在线支付</h2>
+          <p>选择心仪套餐，在线支付，到店即享（演示环境，不会真实扣款）</p>
+        </div>
+
+        <div class="package-grid" id="packageGrid">
+          <div class="package-card selected" data-name="基础洗护" data-price="68">
+            <div class="pkg-icon">🛁</div>
+            <h3>基础洗护</h3>
+            <p class="pkg-desc">温水洗澡 + 吹干 + 梳毛 + 基础清洁</p>
+            <div class="pkg-price">¥68 <small>/ 次</small></div>
+            <div class="card-cta">点击选择并去预约 →</div>
+          </div>
+          <div class="package-card" data-name="精致洗护" data-price="128">
+            <div class="pkg-icon">✨</div>
+            <h3>精致洗护</h3>
+            <p class="pkg-desc">基础洗护 + 剪指甲 + 清耳朵 + 挤肛门腺</p>
+            <div class="pkg-price">¥128 <small>/ 次</small></div>
+            <div class="card-cta">点击选择并去预约 →</div>
+          </div>
+          <div class="package-card" data-name="SPA 尊享" data-price="198">
+            <div class="pkg-icon">💆</div>
+            <h3>SPA 尊享</h3>
+            <p class="pkg-desc">精致洗护 + 香薰精油 + 按摩 + 造型设计</p>
+            <div class="pkg-price">¥198 <small>/ 次</small></div>
+            <div class="card-cta">点击选择并去预约 →</div>
+          </div>
+        </div>
+
+        <form class="grooming-form-wrap" id="groomingForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="gName">您的姓名</label>
+              <input type="text" id="gName" required placeholder="请输入姓名">
+            </div>
+            <div class="form-group">
+              <label for="gPhone">联系电话</label>
+              <input type="tel" id="gPhone" required placeholder="请输入手机号">
+            </div>
+            <div class="form-group">
+              <label for="gPet">宠物名字</label>
+              <input type="text" id="gPet" required placeholder="例如：旺财">
+            </div>
+            <div class="form-group">
+              <label for="gPetType">宠物类型</label>
+              <select id="gPetType" required>
+                <option value="">请选择</option>
+                <option>狗狗</option>
+                <option>猫咪</option>
+                <option>其他</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gDate">预约日期</label>
+              <input type="date" id="gDate" required>
+            </div>
+            <div class="form-group">
+              <label for="gTime">预约时间</label>
+              <select id="gTime" required>
+                <option value="">请选择</option>
+                <option>10:00</option>
+                <option>11:00</option>
+                <option>14:00</option>
+                <option>15:00</option>
+                <option>16:00</option>
+                <option>17:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="pay-bar">
+            <div class="pay-total">应付金额：<strong id="payTotal">¥68</strong></div>
+            <button type="button" class="btn" id="goPayBtn">去支付 →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 支付弹窗 -->
+  <div class="modal-overlay" id="payModal">
+    <div class="modal-box">
+      <div id="payStep1">
+        <h3>确认支付</h3>
+        <p class="modal-sub" id="payOrderInfo"></p>
+        <div class="pay-amount" id="payAmount">¥68</div>
+        <div class="pay-methods">
+          <div class="pay-method selected" data-method="微信支付">💬 微信支付</div>
+          <div class="pay-method" data-method="支付宝">🅰️ 支付宝</div>
+        </div>
+        <input type="password" class="pay-input" id="payPwd" placeholder="••••••" maxlength="6">
+        <button class="btn" id="confirmPay" style="width:100%">确认支付</button>
+        <p class="modal-note">演示环境 · 不会真实扣款 · 密码输入任意 6 位即可</p>
+      </div>
+      <div class="order-result" id="payStep2">
+        <div class="success-icon">✅</div>
+        <h3>支付成功</h3>
+        <p class="modal-sub">预约已确认，请按时到店</p>
+        <div class="order-info" id="orderInfo"></div>
+        <button class="btn" id="closeModal" style="width:100%">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 名医专家团 -->
+  <section class="section" id="team">
+    <div class="container">
+      <div class="section-title">
+        <h2>名医专家团</h2>
+        <p>汇聚资深兽医专家，涵盖内科、外科、皮肤、影像等全科室</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card clickable-card" data-doctor="林知夏" data-service="专科诊疗" tabindex="0">
+          <div class="team-avatar">👩‍⚕️</div>
+          <h3>林知夏</h3>
+          <div class="team-title">院长 · 内科主任医师</div>
+          <p>从业 15 年，中国农业大学兽医学硕士，擅长犬猫内科疾病诊断与老年宠物慢病管理。</p>
+          <div class="team-tags"><span class="team-tag">内科</span><span class="team-tag">老年病</span><span class="team-tag">心脏</span></div>
+          <div class="team-meta">出诊：周一至周五 09:00-17:00<br>荣誉：省级优秀兽医师</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="陈默" data-service="专科诊疗" tabindex="0">
+          <div class="team-avatar">👨‍⚕️</div>
+          <h3>陈默</h3>
+          <div class="team-title">外科主治医师</div>
+          <p>专注软组织外科与骨科手术 12 年，完成手术逾 3000 例，手法细腻、术后恢复快。</p>
+          <div class="team-tags"><span class="team-tag">外科</span><span class="team-tag">骨科</span><span class="team-tag">微创</span></div>
+          <div class="team-meta">出诊：周二至周六 10:00-18:00<br>荣誉：小动物外科认证医师</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="苏晚晴" data-service="疫苗接种" tabindex="0">
+          <div class="team-avatar">👩‍⚕️</div>
+          <h3>苏晚晴</h3>
+          <div class="team-title">皮肤科 & 预防保健专家</div>
+          <p>擅长宠物皮肤问题、过敏诊治与科学免疫规划，倡导温和低应激的诊疗方式。</p>
+          <div class="team-tags"><span class="team-tag">皮肤科</span><span class="team-tag">疫苗</span><span class="team-tag">过敏</span></div>
+          <div class="team-meta">出诊：周一至周五 09:00-17:00<br>荣誉：宠物皮肤专科认证</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="周明远" data-service="常规体检" tabindex="0">
+          <div class="team-avatar">👨‍⚕️</div>
+          <h3>周明远</h3>
+          <div class="team-title">影像 & 检验科主任</div>
+          <p>10 年影像诊断经验，精通 DR、B 超与超声心动，为精准诊疗提供可靠依据。</p>
+          <div class="team-tags"><span class="team-tag">B超</span><span class="team-tag">影像</span><span class="team-tag">检验</span></div>
+          <div class="team-meta">出诊：周三至周日 09:00-18:00<br>荣誉：兽医影像学会会员</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="许清和" data-service="口腔护理" tabindex="0">
+          <div class="team-avatar">👩‍⚕️</div>
+          <h3>许清和</h3>
+          <div class="team-title">异宠 & 牙科主治医师</div>
+          <p>擅长兔、仓鼠、鸟类等异宠诊疗及犬猫口腔护理，深受异宠主人信赖。</p>
+          <div class="team-tags"><span class="team-tag">异宠</span><span class="team-tag">牙科</span><span class="team-tag">口腔</span></div>
+          <div class="team-meta">出诊：周一、周四至周日 10:00-18:00<br>荣誉：异宠医疗认证医师</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="沈亦舟" data-service="急诊救助" tabindex="0">
+          <div class="team-avatar">👨‍⚕️</div>
+          <h3>沈亦舟</h3>
+          <div class="team-title">急诊 & 重症监护医师</div>
+          <p>负责 24 小时急诊与 ICU 重症监护，擅长急症抢救与围手术期生命支持。</p>
+          <div class="team-tags"><span class="team-tag">急诊</span><span class="team-tag">ICU</span><span class="team-tag">抢救</span></div>
+          <div class="team-meta">出诊：24 小时急诊值守<br>荣誉：宠物急救认证医师</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="顾长安" data-service="寄养托管" tabindex="0">
+          <div class="team-avatar">👨‍⚕️</div>
+          <h3>顾长安</h3>
+          <div class="team-title">住院部 & 寄养主管</div>
+          <p>8 年住院护理经验，负责住院病区与寄养中心的日常管理，擅长术后照护与老年宠物长期护理。</p>
+          <div class="team-tags"><span class="team-tag">住院护理</span><span class="team-tag">寄养</span><span class="team-tag">慢病护理</span></div>
+          <div class="team-meta">出诊：每日 08:30-20:00<br>荣誉：星级护理师</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="韩疏影" data-service="康复训练" tabindex="0">
+          <div class="team-avatar">👩‍⚕️</div>
+          <h3>韩疏影</h3>
+          <div class="team-title">康复理疗医师</div>
+          <p>主攻小动物术后康复与运动医学，精通水中跑步机、激光理疗与关节康复训练方案设计。</p>
+          <div class="team-tags"><span class="team-tag">康复</span><span class="team-tag">理疗</span><span class="team-tag">运动医学</span></div>
+          <div class="team-meta">出诊：周二至周日 09:00-18:00<br>荣誉：小动物康复认证</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="秦放" data-service="遗传病筛查" tabindex="0">
+          <div class="team-avatar">👨‍⚕️</div>
+          <h3>秦放</h3>
+          <div class="team-title">遗传学顾问</div>
+          <p>专注犬猫遗传病基因检测与繁育健康咨询，为幼宠挑选与繁育计划提供科学风险评估。</p>
+          <div class="team-tags"><span class="team-tag">遗传学</span><span class="team-tag">基因检测</span><span class="team-tag">繁育</span></div>
+          <div class="team-meta">出诊：周三、周五、周日 10:00-17:00<br>荣誉：遗传咨询认证</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="白露" data-service="行为矫正" tabindex="0">
+          <div class="team-avatar">👩‍⚕️</div>
+          <h3>白露</h3>
+          <div class="team-title">行为学顾问</div>
+          <p>擅长犬猫行为评估与正向训练，处理吠叫、拆家、分离焦虑等常见行为问题。</p>
+          <div class="team-tags"><span class="team-tag">行为学</span><span class="team-tag">正向训练</span><span class="team-tag">焦虑</span></div>
+          <div class="team-meta">出诊：周一至周六 10:00-18:00<br>荣誉：行为矫正认证师</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="季安然" data-service="营养咨询" tabindex="0">
+          <div class="team-avatar">👨‍⚕️</div>
+          <h3>季安然</h3>
+          <div class="team-title">临床营养师</div>
+          <p>负责体况评估与处方膳食设计，擅长肥胖管理、肾衰及糖尿病宠物的营养支持。</p>
+          <div class="team-tags"><span class="team-tag">营养</span><span class="team-tag">处方粮</span><span class="team-tag">体重管理</span></div>
+          <div class="team-meta">出诊：周二至周六 09:30-18:00<br>荣誉：临床营养认证</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+        <div class="team-card clickable-card" data-doctor="温尔雅" data-service="临终关怀" tabindex="0">
+          <div class="team-avatar">👩‍⚕️</div>
+          <h3>温尔雅</h3>
+          <div class="team-title">安宁疗护医师</div>
+          <p>专注终末期宠物的疼痛管理与舒缓照护，陪伴家庭温柔度过告别时光。</p>
+          <div class="team-tags"><span class="team-tag">安宁疗护</span><span class="team-tag">疼痛管理</span><span class="team-tag">心理疏导</span></div>
+          <div class="team-meta">出诊：每日 09:00-19:00<br>荣誉：安宁疗护认证</div>
+          <div class="card-cta">点击预约该专家 →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 就诊流程 -->
+  <section class="section services" id="process">
+    <div class="container">
+      <div class="section-title">
+        <h2>就诊流程</h2>
+        <p>简单五步，让每一次就诊都安心顺畅</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h4>在线预约</h4><p>选择项目与时间，提交预约信息</p></div>
+        <div class="step"><div class="step-num">2</div><h4>到店核销</h4><p>出示订单号，前台登记接待</p></div>
+        <div class="step"><div class="step-num">3</div><h4>问诊检查</h4><p>专家面诊，必要时影像检验</p></div>
+        <div class="step"><div class="step-num">4</div><h4>诊疗洗护</h4><p>制定方案，透明收费，温柔照护</p></div>
+        <div class="step"><div class="step-num">5</div><h4>健康回访</h4><p>建立档案，定期随访与养护提醒</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 就诊须知与收费公示 -->
+  <section class="section services" id="notice">
+    <div class="container">
+      <div class="section-title">
+        <h2>就诊须知与收费公示</h2>
+        <p>透明收费、规范流程，让每一次就诊都清清楚楚</p>
+      </div>
+      <div class="notice-grid">
+        <div class="notice-card">
+          <h3>📋 就诊须知</h3>
+          <ul class="notice-list">
+            <li>就诊请携带宠物免疫记录与既往病历，便于医生快速判断</li>
+            <li>初诊建议提前 15 分钟到店，完成基础信息登记</li>
+            <li>猫咪就诊请使用航空箱，狗狗请佩戴牵引绳</li>
+            <li>急诊无需预约，直接到院或拨打急诊专线</li>
+            <li>复诊与回访免费，检查报告可随时在线查询</li>
+          </ul>
+        </div>
+        <div class="notice-card">
+          <h3>💰 常见项目收费公示</h3>
+          <ul class="notice-list">
+            <li>挂号费：免费（会员）/ ¥10（非会员）</li>
+            <li>常规体检：¥99 起（含体格、体温、耳道、皮肤检查）</li>
+            <li>疫苗接种：¥80 起 / 针（含留观 30 分钟）</li>
+            <li>口腔洁牙：¥380 起（含术前检查与麻醉监护）</li>
+            <li>基础洗护：¥68 / 次，精致洗护：¥128 / 次，SPA：¥198 / 次</li>
+          </ul>
+        </div>
+        <div class="notice-card">
+          <h3>🧾 收费承诺</h3>
+          <ul class="notice-list">
+            <li>所有项目明码标价，诊疗前确认费用清单</li>
+            <li>无强制消费，不推销非必要检查与产品</li>
+            <li>大额诊疗方案提供分期说明与书面报价单</li>
+            <li>对收费有疑问可当场复核，投诉 24 小时内回复</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 疫苗与驱虫时间表 -->
+  <section class="section" id="schedule">
+    <div class="container">
+      <div class="section-title">
+        <h2>疫苗与驱虫时间表</h2>
+        <p>照着时间表走，科学免疫不遗漏</p>
+      </div>
+      <div class="schedule-wrap">
+        <table class="schedule-table">
+          <thead><tr><th>阶段</th><th>年龄</th><th>疫苗 / 驱虫项目</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2">幼宠期</td><td>8 周龄</td><td>首次核心疫苗 + 首次体外驱虫</td><td>到家 1~2 周后进行</td></tr>
+            <tr><td>12 周龄</td><td>第二次核心疫苗 + 体内驱虫</td><td>与上次间隔 4 周</td></tr>
+            <tr><td rowspan="2">成长期</td><td>16 周龄</td><td>第三次核心疫苗 + 狂犬疫苗</td><td>完成免疫基础程序</td></tr>
+            <tr><td>6~8 月龄</td><td>体检评估 + 绝育咨询</td><td>视个体情况安排</td></tr>
+            <tr><td rowspan="2">成年期</td><td>每年</td><td>核心疫苗加强 + 狂犬疫苗</td><td>每年一次体检</td></tr>
+            <tr><td>每月 / 每 3 月</td><td>体外驱虫每月一次，体内驱虫每 3 个月一次</td><td>常出门宠物建议每月体内外同驱</td></tr>
+            <tr><td>老年期</td><td>7 岁以上</td><td>半年一次老年体检 + 心肺功能筛查</td><td>重点关注肝肾与心脏</td></tr>
+          </tbody>
+        </table>
+        <p class="schedule-note">以上为通用建议，具体免疫方案请到院由医生根据品种、健康状况与生活环境制定。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 荣誉资质 -->
+  <section class="section services" id="honors">
+    <div class="container">
+      <div class="section-title">
+        <h2>荣誉与资质</h2>
+        <p>每一份认可，都是更专业服务的起点</p>
+      </div>
+      <div class="honor-grid">
+        <div class="honor-card"><div class="honor-icon">🏆</div><h3>市级示范宠物医院</h3><p>2024 年市动物诊疗行业规范化建设示范单位</p></div>
+        <div class="honor-card"><div class="honor-icon">🎖️</div><h3>诚信诊疗单位</h3><p>连续三年获评诚信诊疗单位，零医疗事故投诉</p></div>
+        <div class="honor-card"><div class="honor-icon">🔬</div><h3>高校实训基地</h3><p>中国农业大学动物医学院临床教学实训基地</p></div>
+        <div class="honor-card"><div class="honor-icon">💚</div><h3>公益合作机构</h3><p>流浪动物 TNR 绝育公益计划定点执行医院</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交通与分院指南 -->
+  <section class="section" id="location">
+    <div class="container">
+      <div class="section-title">
+        <h2>来院指南</h2>
+        <p>总部与分院信息，导航直达不迷路</p>
+      </div>
+      <div class="notice-grid">
+        <div class="notice-card">
+          <h3>📍 总部院区</h3>
+          <ul class="notice-list">
+            <li>地址：幸福路 88 号暖爪大厦 1~3 层</li>
+            <li>地铁：3 号线幸福路站 B 口，步行 300 米</li>
+            <li>公交：12 路、34 路、88 路幸福路站下车</li>
+            <li>自驾：院内设有 20 个免费停车位</li>
+          </ul>
+        </div>
+        <div class="notice-card">
+          <h3>🏥 分院信息</h3>
+          <ul class="notice-list">
+            <li>城南分院：书香路 66 号（10:00-20:00）</li>
+            <li>城北分院：云杉路 12 号（10:00-20:00）</li>
+            <li>分院提供基础诊疗、洗护与疫苗服务</li>
+            <li>疑难病例由总部专家远程会诊支持</li>
+          </ul>
+        </div>
+        <div class="notice-card">
+          <h3>📞 联系方式</h3>
+          <ul class="notice-list">
+            <li>总机：400-888-1234（09:00-21:00）</li>
+            <li>急诊专线：400-888-1234 转急诊（24 小时）</li>
+            <li>客服微信：nuanzhao-pet（演示）</li>
+            <li>预约改期请提前 2 小时联系</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见疾病知识库 -->
+  <section class="section services" id="knowledge">
+    <div class="container">
+      <div class="section-title">
+        <h2>常见疾病知识库</h2>
+        <p>快速了解常见疾病的信号与应对，早发现早治疗</p>
+      </div>
+      <div class="knowledge-grid">
+        <div class="knowledge-card"><h3>🦠 猫瘟</h3><p><strong>信号：</strong>高热、呕吐、腹泻、精神萎靡。</p><p><strong>应对：</strong>立即隔离送医，幼猫未免疫者高发，疫苗是最有效预防。</p></div>
+        <div class="knowledge-card"><h3>🐾 犬细小</h3><p><strong>信号：</strong>剧烈呕吐、血便、脱水。</p><p><strong>应对：</strong>急症处理，尽快补液治疗，幼犬及时完成免疫程序。</p></div>
+        <div class="knowledge-card"><h3>👂 耳螨</h3><p><strong>信号：</strong>频繁甩头、抓耳、耳道有黑褐色分泌物。</p><p><strong>应对：</strong>耳部清洁 + 驱虫药治疗，定期耳道检查。</p></div>
+        <div class="knowledge-card"><h3>🦷 牙结石</h3><p><strong>信号：</strong>口臭、牙龈红肿、进食困难。</p><p><strong>应对：</strong>专业洁牙，日常坚持刷牙，避免只喂湿粮。</p></div>
+        <div class="knowledge-card"><h3>🫀 心脏病</h3><p><strong>信号：</strong>咳嗽、运动后喘息、体力下降。</p><p><strong>应对：</strong>心脏超声检查确诊，遵医嘱长期用药管理。</p></div>
+        <div class="knowledge-card"><h3>🧴 皮肤过敏</h3><p><strong>信号：</strong>频繁抓挠、红斑、脱毛。</p><p><strong>应对：</strong>排查食物与环境过敏原，遵医嘱用药与换粮。</p></div>
+        <div class="knowledge-card"><h3>🦴 关节疾病</h3><p><strong>信号：</strong>起身困难、跛行、不愿跳跃。</p><p><strong>应对：</strong>控制体重，配合关节保健品与康复训练。</p></div>
+        <div class="knowledge-card"><h3>🚽 泌尿道问题</h3><p><strong>信号：</strong>尿频、尿血、蹲厕久。</p><p><strong>应对：</strong>及时就医导尿检查，增加饮水，选用泌尿处方粮。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 寄养服务 -->
+  <section class="section" id="boarding">
+    <div class="container">
+      <div class="section-title">
+        <h2>寄养服务</h2>
+        <p>独立分区 · 恒温环境 · 每日视频反馈，主人出行也安心</p>
+      </div>
+      <div class="package-grid">
+        <div class="package-card clickable-card" data-service="寄养托管" tabindex="0">
+          <div class="pkg-icon">🐾</div>
+          <h3>标准间</h3>
+          <p class="pkg-desc">独立寄养间 + 每日两次遛放 + 基础健康监测</p>
+          <div class="pkg-price">¥88 <small>/ 天</small></div>
+          <div class="card-cta">点击预约寄养 →</div>
+        </div>
+        <div class="package-card clickable-card" data-service="寄养托管" tabindex="0">
+          <div class="pkg-icon">🌟</div>
+          <h3>豪华间</h3>
+          <p class="pkg-desc">标准间 + 独立游乐区 + 每日视频反馈 + 营养加餐</p>
+          <div class="pkg-price">¥158 <small>/ 天</small></div>
+          <div class="card-cta">点击预约寄养 →</div>
+        </div>
+        <div class="package-card clickable-card" data-service="寄养托管" tabindex="0">
+          <div class="pkg-icon">👑</div>
+          <h3>VIP 套房</h3>
+          <p class="pkg-desc">豪华间 + 24 小时专人看护 + 每日洗护梳理 + 定制互动</p>
+          <div class="pkg-price">¥268 <small>/ 天</small></div>
+          <div class="card-cta">点击预约寄养 →</div>
+        </div>
+      </div>
+      <p class="schedule-note">寄养需提供有效期内的疫苗与驱虫证明；长期寄养（7 天以上）享 9 折优惠。</p>
+    </div>
+  </section>
+
+  <!-- 合作伙伴 -->
+  <section class="section partners" id="partners">
+    <div class="container">
+      <div class="section-title">
+        <h2>合作伙伴</h2>
+        <p>与行业优质品牌与机构携手，为毛孩子提供更全面的守护</p>
+      </div>
+      <div class="partner-grid">
+        <div class="partner-cat">▍宠物食品与营养</div>
+        <div class="partner-card"><div class="partner-icon">🥗</div><div class="partner-name">皇家宠物食品</div><div class="partner-type">处方粮 · 营养膳食合作</div></div>
+        <div class="partner-card"><div class="partner-icon">🐟</div><div class="partner-name">渴望 Orijen</div><div class="partner-type">高端天然粮授权经销</div></div>
+        <div class="partner-card"><div class="partner-icon">🥛</div><div class="partner-name">卫仕营养品</div><div class="partner-type">保健品 · 营养补充合作</div></div>
+        <div class="partner-card"><div class="partner-icon">🍖</div><div class="partner-name">麦富迪</div><div class="partner-type">主粮零食战略合作</div></div>
+
+        <div class="partner-cat">▍医疗与科研</div>
+        <div class="partner-card"><div class="partner-icon">🏥</div><div class="partner-name">瑞派宠物医院集团</div><div class="partner-type">转诊 · 专家会诊合作</div></div>
+        <div class="partner-card"><div class="partner-icon">🔬</div><div class="partner-name">中国农业大学动物医学院</div><div class="partner-type">科研 · 人才实训基地</div></div>
+        <div class="partner-card"><div class="partner-icon">💊</div><div class="partner-name">硕腾 ZOETIS</div><div class="partner-type">疫苗 · 药品正规供应</div></div>
+        <div class="partner-card"><div class="partner-icon">🧪</div><div class="partner-name">华大基因宠物检测</div><div class="partner-type">基因检测 · 疾病筛查</div></div>
+
+        <div class="partner-cat">▍保险与公益</div>
+        <div class="partner-card"><div class="partner-icon">🛡️</div><div class="partner-name">平安宠物保险</div><div class="partner-type">定点理赔合作机构</div></div>
+        <div class="partner-card"><div class="partner-icon">🐾</div><div class="partner-name">它基金公益</div><div class="partner-type">流浪动物救助合作</div></div>
+        <div class="partner-card"><div class="partner-icon">💙</div><div class="partner-name">领养代替购买联盟</div><div class="partner-type">公益领养 · 绝育合作</div></div>
+        <div class="partner-card"><div class="partner-icon">🏅</div><div class="partner-name">小动物保护协会</div><div class="partner-type">行业标准共建合作</div></div>
+
+        <div class="partner-cat">▍出行与服务</div>
+        <div class="partner-card"><div class="partner-icon">🚗</div><div class="partner-name">嘀嗒宠物专车</div><div class="partner-type">接送就医 · 出行合作</div></div>
+        <div class="partner-card"><div class="partner-icon">🏨</div><div class="partner-name">萌爪宠物酒店</div><div class="partner-type">高端寄养 · 联动服务</div></div>
+        <div class="partner-card"><div class="partner-icon">📸</div><div class="partner-name">爪印宠物摄影</div><div class="partner-type">纪念拍摄 · 会员福利</div></div>
+        <div class="partner-card"><div class="partner-icon">🎪</div><div class="partner-name">城市宠物嘉年华</div><div class="partner-type">线下活动 · 联合义诊</div></div>
+
+        <div class="partner-cat">▍用品与家居</div>
+        <div class="partner-card"><div class="partner-icon">🧸</div><div class="partner-name">pidan 皮蛋</div><div class="partner-type">智能用品 · 联名合作</div></div>
+        <div class="partner-card"><div class="partner-icon">🛏️</div><div class="partner-name">小佩 PETKIT</div><div class="partner-type">智能饮水机 · 烘干箱合作</div></div>
+        <div class="partner-card"><div class="partner-icon">🧹</div><div class="partner-name">石头清洁机器人</div><div class="partner-type">养宠家庭清洁方案</div></div>
+        <div class="partner-card"><div class="partner-icon">🦴</div><div class="partner-name">尾巴生活</div><div class="partner-type">猫用品 · 零食合作</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 客户口碑 -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-title">
+        <h2>客户口碑</h2>
+        <p>来自毛孩子家长的真实评价</p>
+      </div>
+      <div class="reviews" id="reviewGrid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">带我家金毛来做体检，林院长特别耐心，把每项指标都讲得很清楚，没有乱推荐项目，收费也透明，以后就认准这里了。</p>
+          <div class="review-author"><div class="review-avatar">🐕</div><div><strong>豆豆妈</strong>金毛 · 常规体检</div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">猫咪皮肤过敏反复，苏医生给制定了调理方案，还特意叮嘱洗澡频率，坚持一个月明显好转。洗护环境也很干净没味道。</p>
+          <div class="review-author"><div class="review-avatar">🐈</div><div><strong>橘子爸爸</strong>英短 · 皮肤诊疗</div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">半夜狗狗急症，急诊通道响应很快，沈医生抢救及时，ICU 监护也很有责任心。在线预约、查订单都很方便，拯救了手忙脚乱的我们。</p>
+          <div class="review-author"><div class="review-avatar">🐶</div><div><strong>小满家</strong>柯基 · 急诊救助</div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">术后康复跟着韩医生做了一个疗程，现在又能跑又能跳。康复计划很详细，每周都有回访，特别专业。</p>
+          <div class="review-author"><div class="review-avatar">🦮</div><div><strong>阿黄主人</strong>拉布拉多 · 康复训练</div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">出差一周把布偶猫寄养在这里，每天有视频反馈，回家后发现猫还胖了半斤，寄养环境干净又安静。</p>
+          <div class="review-author"><div class="review-avatar">🐱</div><div><strong>米团妈妈</strong>布偶 · 寄养托管</div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">狗狗超重，季营养师给了减重配餐方案，三个月瘦了 2 公斤，精神头好了很多，连毛色都亮了。</p>
+          <div class="review-author"><div class="review-avatar">🐕</div><div><strong>可乐爸</strong>边牧 · 营养咨询</div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">新接回家的小猫总爱咬人，白顾问教了很多正向引导方法，两周就改善明显。行为问题真的需要科学方法。</p>
+          <div class="review-author"><div class="review-avatar">🐈</div><div><strong>泡芙酱</strong>美短 · 行为矫正</div></div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">备孕前带狗狗做了遗传病筛查，秦顾问把报告讲得很细致，后续配种计划也有了科学参考，很放心。</p>
+          <div class="review-author"><div class="review-avatar">🐩</div><div><strong>团子家</strong>泰迪 · 遗传病筛查</div></div>
+        </div>
+      </div>
+      <div class="review-form-box">
+        <h3>✍️ 写下您的评价</h3>
+        <p class="review-form-tip">登录后即可提交评价，帮助更多毛孩子家长做选择</p>
+        <div class="review-form">
+          <select id="rvStars">
+            <option value="5">★★★★★（非常满意）</option>
+            <option value="4">★★★★（满意）</option>
+            <option value="3">★★★（一般）</option>
+            <option value="2">★★（待改进）</option>
+            <option value="1">★（不满意）</option>
+          </select>
+          <select id="rvService">
+            <option value="">选择体验的服务（选填）</option>
+            <option>常规体检</option>
+            <option>疫苗接种</option>
+            <option>专科诊疗</option>
+            <option>口腔护理</option>
+            <option>美容洗护</option>
+            <option>急诊救助</option>
+            <option>寄养托管</option>
+            <option>康复训练</option>
+            <option>行为矫正</option>
+            <option>营养咨询</option>
+          </select>
+          <textarea id="rvText" placeholder="分享您的就诊体验（10~200 字）"></textarea>
+          <button type="button" class="btn" id="rvSubmit">提交评价</button>
+          <p class="key-msg" id="rvMsg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 养护问答 -->
+  <section class="section services" id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>养护知识问答</h2>
+        <p>点击问题展开，了解毛孩子的日常照护小知识</p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+      <p class="faq-more">没找到想问的？<a href="#qa">进入在线问答，直接提问 →</a></p>
+    </div>
+  </section>
+
+  <!-- 在线问答 -->
+  <section class="section services" id="qa">
+    <div class="container">
+      <div class="section-title">
+        <h2>在线问答</h2>
+        <p>输入您的问题，暖爪小助手即时解答；也可点击快捷问题快速咨询</p>
+      </div>
+      <div class="qa-box">
+        <div class="qa-quick" id="qaQuick">
+          <button type="button" data-q="疫苗多久打一次？">疫苗多久打一次？</button>
+          <button type="button" data-q="洗护多少钱？">洗护多少钱？</button>
+          <button type="button" data-q="营业时间是几点？">营业时间是几点？</button>
+          <button type="button" data-q="怎么预约挂号？">怎么预约挂号？</button>
+          <button type="button" data-q="怎么查订单？">怎么查订单？</button>
+        </div>
+        <div class="qa-input-row">
+          <input type="text" id="qaInput" placeholder="请输入您想咨询的问题，例如：猫咪需要驱虫吗？">
+          <button type="button" class="btn" id="qaAskBtn">提问</button>
+        </div>
+        <div class="qa-tools"><button type="button" id="qaClear">清空记录</button></div>
+        <div class="qa-list" id="qaList">
+          <p class="qa-empty">还没有提问，试试上方快捷问题或输入您的问题～</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订单查询 -->
+  <section class="section" id="track">
+    <div class="container">
+      <div class="section-title">
+        <h2>订单查询</h2>
+        <p>输入订单号，查询洗护预约状态</p>
+      </div>
+      <div class="track-box">
+        <div class="track-row">
+          <input type="text" id="trackInput" placeholder="请输入订单号，例如 MZ1234567890">
+          <button class="btn" id="trackBtn">查询</button>
+        </div>
+        <div class="track-result" id="trackResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 我的预约（登录后显示） -->
+  <section class="section services my-orders" id="myOrders">
+    <div class="container">
+      <div class="section-title">
+        <h2>我的预约</h2>
+        <p>当前账号下的洗护预约记录</p>
+      </div>
+      <div class="my-orders-box" id="myOrdersBox"></div>
+    </div>
+  </section>
+
+  <!-- 宠物档案（登录后显示） -->
+  <section class="section my-orders" id="pets">
+    <div class="container">
+      <div class="section-title">
+        <h2>宠物档案</h2>
+        <p>为您的毛孩子建立健康档案，预约时自动关联</p>
+      </div>
+      <div class="my-orders-box">
+        <form class="form-grid" id="petForm">
+          <div class="form-group">
+            <label for="pfName">宠物名字</label>
+            <input type="text" id="pfName" placeholder="例如：旺财">
+          </div>
+          <div class="form-group">
+            <label for="pfBreed">品种</label>
+            <input type="text" id="pfBreed" placeholder="例如：柯基">
+          </div>
+          <div class="form-group">
+            <label for="pfAge">年龄</label>
+            <input type="text" id="pfAge" placeholder="例如：2 岁">
+          </div>
+          <div class="form-group">
+            <label for="pfWeight">体重</label>
+            <input type="text" id="pfWeight" placeholder="例如：10 kg">
+          </div>
+          <div class="form-group full">
+            <label for="pfNote">备注（选填）</label>
+            <textarea id="pfNote" placeholder="过敏史、既往病史等"></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="button" class="btn" id="pfAddBtn">添加档案</button>
+          </div>
+        </form>
+        <p class="key-msg" id="pfMsg"></p>
+        <div id="petList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 个人中心（登录后显示） -->
+  <section class="section services my-orders" id="profile">
+    <div class="container">
+      <div class="section-title">
+        <h2>个人中心</h2>
+        <p>账号安全与偏好设置</p>
+      </div>
+      <div class="my-orders-box">
+        <div class="profile-grid">
+          <div class="profile-card">
+            <h3>🔐 修改密码</h3>
+            <div class="form-group">
+              <label for="cpOld">当前密码</label>
+              <input type="password" id="cpOld" placeholder="请输入当前密码">
+            </div>
+            <div class="form-group">
+              <label for="cpNew">新密码</label>
+              <input type="password" id="cpNew" placeholder="请输入新密码（至少 4 位）">
+            </div>
+            <button type="button" class="btn" id="cpBtn">确认修改</button>
+            <p class="key-msg" id="cpMsg"></p>
+          </div>
+          <div class="profile-card">
+            <h3>⚙️ 数据管理</h3>
+            <p class="profile-desc">管理本账号在本浏览器中存储的演示数据。</p>
+            <div class="profile-actions">
+              <button type="button" class="btn btn-outline" id="clearMyOrders">清空我的订单</button>
+              <button type="button" class="btn btn-outline" id="clearMyPets">清空宠物档案</button>
+            </div>
+            <p class="key-msg" id="dataMsg"></p>
+          </div>
+          <div class="profile-card">
+            <h3>🗑️ 注销账号</h3>
+            <p class="profile-desc">注销将删除本账号与关联数据，操作不可恢复。</p>
+            <button type="button" class="btn profile-danger" id="deleteAccountBtn">注销当前账号</button>
+            <p class="key-msg" id="delMsg"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 管理员密钥区 -->
+  <section class="section admin" id="admin">
+    <div class="container">
+      <div class="section-title">
+        <h2>管理员入口</h2>
+        <p>输入访问密钥查看订单（pet2026）· 删除订单需二级密码（del888）</p>
+      </div>
+      <div class="admin-box">
+        <div class="key-row">
+          <input type="password" id="adminKey" placeholder="请输入访问密钥">
+          <button class="btn" id="unlockBtn">解锁</button>
+        </div>
+        <p class="key-msg" id="keyMsg"></p>
+        <div class="admin-panel" id="adminPanel">
+          <h3 style="margin-bottom:8px">预约订单列表</h3>
+          <div class="admin-tools">
+            <select id="filterStatus">
+              <option value="">全部状态</option>
+              <option value="已支付">已支付</option>
+            </select>
+            <input type="text" id="filterKeyword" placeholder="按订单号/宠物/联系人搜索">
+            <button type="button" class="btn btn-outline admin-tool-btn" id="exportJsonBtn">导出 JSON</button>
+            <button type="button" class="btn btn-outline admin-tool-btn" id="exportCsvBtn">导出 CSV</button>
+            <button type="button" class="btn btn-outline admin-tool-btn" id="printBtn">打印列表</button>
+          </div>
+          <div id="orderList"></div>
+        </div>
+        <p class="admin-hint">演示说明：此密钥写死在前端仅用于教学演示。真实项目中密钥必须放在服务器，前端不可见。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 登录 / 注册弹窗 -->
+  <div class="auth-modal" id="authModal">
+    <div class="auth-box">
+      <button class="auth-close" id="authClose" aria-label="关闭">×</button>
+      <h3>🐾 暖爪会员</h3>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">登录</button>
+        <button class="auth-tab" id="tabRegister">注册</button>
+      </div>
+      <div class="auth-field">
+        <label for="authUser">账号</label>
+        <input type="text" id="authUser" placeholder="请输入账号" autocomplete="username">
+      </div>
+      <div class="auth-field">
+        <label for="authPwd">密码</label>
+        <input type="password" id="authPwd" placeholder="请输入密码" autocomplete="current-password">
+      </div>
+      <button class="btn auth-submit" id="authSubmit">登录</button>
+      <p class="auth-msg" id="authMsg"></p>
+      <p class="auth-hint">演示账号：admin / 123456<br>数据仅存本地浏览器，真实登录需后端服务器</p>
+    </div>
+  </div>
+
+  <!-- 在线智能客服 -->
+  <button class="chat-fab" id="chatFab" aria-label="在线客服">💬</button>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head">🐾 暖爪小助手<small>在线为您解答 · 输入问题试试</small></div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="问问疫苗、洗护、营业时间…">
+      <button class="chat-send" id="chatSend">发送</button>
+    </div>
+  </div>
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+  <!-- 页脚 -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>🐾 暖爪宠物医院</h4>
+          <p>用心守护每一个小生命<br>您身边值得信赖的宠物健康伙伴</p>
+        </div>
+        <div class="footer-col">
+          <h4>快速导航</h4>
+          <a href="#top">首页</a>
+          <a href="#services">服务项目</a>
+          <a href="#team">名医专家</a>
+          <a href="#partners">合作伙伴</a>
+          <a href="#booking">预约挂号</a>
+          <a href="#grooming">洗护预约</a>
+          <a href="#qa">在线问答</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系方式</h4>
+          <p>📍 地址：幸福路 88 号</p>
+          <p>📞 电话：400-888-1234</p>
+          <p>🕐 时间：09:00 - 21:00（急诊 24h）</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 暖爪宠物医院 · 用爱守护，温暖相伴 · v12</div>
+    </div>
+  </footer>
+
+  <script>
+    // 移动端菜单
+    const toggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // 表单提交提示（演示用，不会真正发送数据）
+    const form = document.getElementById('bookingForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msg.style.display = 'block';
+      form.reset();
+      setTimeout(() => { msg.style.display = 'none'; }, 4000);
+    });
+
+    // ===== 洗护预约 + 模拟支付 =====
+    const packageCards = document.querySelectorAll('.package-card');
+    let selectedPackage = { name: '基础洗护', price: 68 };
+
+    // 服务名 → 目标预约区：洗护类直达洗护预约/订单，其余直达预约挂号
+    function serviceTarget(service) {
+      return /洗护|美容/.test(String(service || '')) ? 'grooming' : 'booking';
+    }
+
+    function jumpToSection(id, highlightId) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const box = highlightId ? document.getElementById(highlightId) : null;
+      if (box) {
+        box.classList.remove('jump-highlight');
+        void box.offsetWidth;
+        box.classList.add('jump-highlight');
+        setTimeout(() => box.classList.remove('jump-highlight'), 1300);
+      }
+    }
+
+    packageCards.forEach(card => {
+      card.addEventListener('click', () => {
+        packageCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedPackage = { name: card.dataset.name, price: Number(card.dataset.price) };
+        document.getElementById('payTotal').textContent = '¥' + selectedPackage.price;
+        jumpToSection('grooming', 'groomingForm');
+      });
+    });
+
+    // 服务卡片与专家卡片点击直达预约 / 洗护订单
+    document.querySelectorAll('#services .clickable-card').forEach(card => {
+      const service = card.dataset.service || '';
+      const go = () => {
+        if (serviceTarget(service) === 'grooming') {
+          jumpToSection('grooming', 'groomingForm');
+        } else {
+          document.getElementById('service').value = service;
+          document.getElementById('formMsg').style.display = 'none';
+          jumpToSection('booking', 'bookingForm');
+        }
+      };
+      card.addEventListener('click', go);
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+
+    document.querySelectorAll('.team-card.clickable-card').forEach(card => {
+      const doctor = card.dataset.doctor || '';
+      const service = card.dataset.service || '专科诊疗';
+      const go = () => {
+        document.getElementById('service').value = service;
+        document.getElementById('note').value = '希望预约 ' + doctor + ' 医生面诊，请协助安排时间';
+        document.getElementById('formMsg').style.display = 'none';
+        jumpToSection('booking', 'bookingForm');
+      };
+      card.addEventListener('click', go);
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+
+    // 预约日期默认设为明天，且不能早于今天
+    const dateInput = document.getElementById('gDate');
+    const today = new Date().toISOString().slice(0, 10);
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    dateInput.min = today;
+    dateInput.value = tomorrow;
+
+    const groomingForm = document.getElementById('groomingForm');
+    const payModal = document.getElementById('payModal');
+    const payStep1 = document.getElementById('payStep1');
+    const payStep2 = document.getElementById('payStep2');
+    let currentOrder = null;
+
+    document.getElementById('goPayBtn').addEventListener('click', () => {
+      const name = document.getElementById('gName').value.trim();
+      const phone = document.getElementById('gPhone').value.trim();
+      const pet = document.getElementById('gPet').value.trim();
+      const petType = document.getElementById('gPetType').value;
+      const time = document.getElementById('gTime').value;
+      if (!name) { alert('请填写您的姓名'); return; }
+      if (!/^1[3-9]\d{9}$/.test(phone)) { alert('请输入有效的 11 位手机号'); return; }
+      if (!pet) { alert('请填写宠物名字'); return; }
+      if (!petType) { alert('请选择宠物类型'); return; }
+      if (!time) { alert('请选择预约时间'); return; }
+      currentOrder = {
+        name: document.getElementById('gName').value.trim(),
+        phone: phone,
+        pet: document.getElementById('gPet').value.trim(),
+        petType: document.getElementById('gPetType').value,
+        date: dateInput.value,
+        time: document.getElementById('gTime').value,
+        package: selectedPackage.name,
+        price: selectedPackage.price,
+        owner: getSession() || '',
+        orderNo: 'MZ' + Date.now().toString().slice(-10)
+      };
+      document.getElementById('payOrderInfo').textContent =
+        selectedPackage.name + ' · ' + currentOrder.date + ' ' + currentOrder.time;
+      document.getElementById('payAmount').textContent = '¥' + currentOrder.price;
+      payStep1.style.display = 'block';
+      payStep2.classList.remove('show');
+      document.getElementById('payPwd').value = '';
+      payModal.classList.add('show');
+    });
+
+    document.querySelectorAll('.pay-method').forEach(m => {
+      m.addEventListener('click', () => {
+        document.querySelectorAll('.pay-method').forEach(x => x.classList.remove('selected'));
+        m.classList.add('selected');
+      });
+    });
+
+    document.getElementById('confirmPay').addEventListener('click', () => {
+      const pwd = document.getElementById('payPwd').value;
+      if (!/^\d{6}$/.test(pwd)) {
+        alert('请输入 6 位数字演示密码');
+        return;
+      }
+      currentOrder.method = document.querySelector('.pay-method.selected').dataset.method;
+      currentOrder.status = '已支付';
+
+      // 保存到本地存储，供管理员密钥解锁后查看
+      try {
+        const orders = JSON.parse(localStorage.getItem('petOrders') || '[]');
+        orders.push(currentOrder);
+        localStorage.setItem('petOrders', JSON.stringify(orders));
+      } catch (err) {}
+
+      // 用 textContent 安全写入订单详情，避免 XSS
+      const info = document.getElementById('orderInfo');
+      info.textContent = '';
+      const rows = [
+        ['订单号', currentOrder.orderNo],
+        ['套餐', currentOrder.package],
+        ['宠物', currentOrder.pet + '（' + currentOrder.petType + '）'],
+        ['预约时间', currentOrder.date + ' ' + currentOrder.time],
+        ['联系人', currentOrder.name + ' ' + currentOrder.phone],
+        ['支付方式', currentOrder.method],
+        ['支付金额', '¥' + currentOrder.price]
+      ];
+      rows.forEach(([label, value]) => {
+        const div = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = value;
+        div.textContent = label + '：';
+        div.appendChild(strong);
+        info.appendChild(div);
+      });
+
+      payStep1.style.display = 'none';
+      payStep2.classList.add('show');
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      payModal.classList.remove('show');
+      groomingForm.reset();
+      dateInput.value = tomorrow;
+    });
+
+    payModal.addEventListener('click', (e) => {
+      if (e.target === payModal) payModal.classList.remove('show');
+    });
+
+    // ===== 管理员密钥验证（演示） =====
+    const DEMO_KEY = 'pet2026';   // 一级：查看密钥
+    const DELETE_KEY = 'del888';  // 二级：删除密码（真实项目中绝不能写在前端）
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      const input = document.getElementById('adminKey').value.trim();
+      const msg = document.getElementById('keyMsg');
+      const panel = document.getElementById('adminPanel');
+      if (input === DEMO_KEY) {
+        msg.textContent = '✓ 验证通过，已解锁订单列表';
+        msg.className = 'key-msg ok';
+        panel.classList.add('show');
+        renderOrders();
+      } else {
+        msg.textContent = '✗ 密钥错误，请重试';
+        msg.className = 'key-msg error';
+        panel.classList.remove('show');
+      }
+    });
+
+    // 订单筛选：按状态与关键字（订单号/宠物/联系人）
+    function filterOrders(orders, status, keyword) {
+      const kw = String(keyword || '').trim().toLowerCase();
+      return orders.filter(o => {
+        if (status && (o.status || '') !== status) return false;
+        if (kw) {
+          const text = [o.orderNo, o.pet, o.name, o.package].join(' ').toLowerCase();
+          if (!text.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderOrders() {
+      const all = JSON.parse(localStorage.getItem('petOrders') || '[]');
+      const status = document.getElementById('filterStatus') ? document.getElementById('filterStatus').value : '';
+      const keyword = document.getElementById('filterKeyword') ? document.getElementById('filterKeyword').value : '';
+      const orders = filterOrders(all, status, keyword);
+      const list = document.getElementById('orderList');
+      list.textContent = '';
+      if (orders.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'order-empty';
+        p.textContent = all.length === 0 ? '暂无订单，请先完成一笔洗护预约支付' : '没有符合筛选条件的订单';
+        list.appendChild(p);
+        return;
+      }
+      const table = document.createElement('table');
+      table.className = 'order-table';
+      const thead = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      ['订单号', '宠物', '套餐', '时间', '金额', '状态', '操作'].forEach(h => {
+        const th = document.createElement('th');
+        th.textContent = h;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+      const tbody = document.createElement('tbody');
+      orders.forEach((o) => {
+        const tr = document.createElement('tr');
+        [o.orderNo, o.pet + '(' + o.petType + ')', o.package,
+         o.date + ' ' + o.time, '¥' + o.price, o.status].forEach(v => {
+          const td = document.createElement('td');
+          td.textContent = v;
+          tr.appendChild(td);
+        });
+        const actionTd = document.createElement('td');
+        const delBtn = document.createElement('button');
+        delBtn.className = 'del-btn';
+        delBtn.textContent = '删除';
+        delBtn.addEventListener('click', () => {
+          const input = prompt('删除订单 ' + o.orderNo + '\n请输入二级删除密码：');
+          if (input === null) return;
+          if (input.trim() !== DELETE_KEY) {
+            alert('删除密码错误，已取消删除');
+            return;
+          }
+          const current = JSON.parse(localStorage.getItem('petOrders') || '[]');
+          const idx = current.findIndex(x => x.orderNo === o.orderNo);
+          if (idx !== -1) {
+            current.splice(idx, 1);
+            localStorage.setItem('petOrders', JSON.stringify(current));
+          }
+          renderOrders();
+        });
+        actionTd.appendChild(delBtn);
+        tr.appendChild(actionTd);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      list.appendChild(table);
+    }
+
+    // ===== 管理员工具：筛选、导出、打印 =====
+    document.getElementById('filterStatus').addEventListener('change', renderOrders);
+    document.getElementById('filterKeyword').addEventListener('input', renderOrders);
+
+    // 订单 → CSV 文本（带 BOM，Excel 中文不乱码）
+    function ordersToCsv(orders) {
+      const head = ['订单号', '宠物', '宠物类型', '套餐', '预约时间', '金额', '状态', '联系人', '联系电话', '支付方式'];
+      const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const lines = orders.map(o => [
+        o.orderNo, o.pet, o.petType, o.package, o.date + ' ' + o.time,
+        o.price, o.status, o.name, o.phone, o.method || ''
+      ].map(esc).join(','));
+      return '﻿' + head.map(esc).join(',') + '\n' + lines.join('\n');
+    }
+
+    function downloadText(filename, text, mime) {
+      const blob = new Blob([text], { type: mime + ';charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const orders = JSON.parse(localStorage.getItem('petOrders') || '[]');
+      downloadText('订单数据.json', JSON.stringify(orders, null, 2), 'application/json');
+    });
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const orders = JSON.parse(localStorage.getItem('petOrders') || '[]');
+      downloadText('订单数据.csv', ordersToCsv(orders), 'text/csv');
+    });
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // ===== 养护问答 FAQ =====
+    const faqData = [
+      ['多久给宠物打一次疫苗？', '幼宠一般在 8 周、12 周、16 周各接种一次核心疫苗，之后每年加强一次。具体方案请到院由医生根据品种和健康状况制定。'],
+      ['宠物洗护多久做一次比较合适？', '狗狗建议每 2~4 周洗护一次，猫咪因自带清洁习惯可 1~2 个月一次。频繁洗澡会破坏皮肤油脂，反而容易引起皮肤问题。'],
+      ['如何判断宠物是否生病了？', '留意精神萎靡、食欲下降、呕吐腹泻、咳嗽打喷嚏、毛发脱落、体重骤变等信号。发现异常建议尽早到院检查，早发现早治疗。'],
+      ['宠物需要定期驱虫吗？', '需要。体外驱虫建议每月一次，体内驱虫每 3 个月一次。常出门或接触其他宠物的毛孩子更应坚持规律驱虫。'],
+      ['预约后可以直接到店吗？', '可以。在线支付完成后会生成订单号，到店出示订单号即可核销。如需改期请提前电话联系 400-888-1234。'],
+      ['猫咪一定要绝育吗？', '建议绝育。绝育能降低生殖系统疾病风险、减少发情期困扰与走失风险。一般建议猫咪 6~8 月龄进行，术前需完成基础体检，到院可与医生详细评估。'],
+      ['狗狗可以吃人的食物吗？', '不建议。洋葱、巧克力、葡萄、木糖醇等对狗狗有毒。日常应以优质犬粮为主，零食控制在每日热量的 10% 以内，具体可预约营养咨询。'],
+      ['宠物多久洗一次牙？', '建议每年做一次专业洁牙检查。平时可用宠物专用牙膏每周刷牙 2~3 次，配合洁牙零食。出现口臭、牙结石需及时到院口腔护理。'],
+      ['幼宠第一次体检什么时候做？', '建议到家 1~2 周内完成首次体检，检查寄生虫、传染病与基础体格，并制定疫苗与驱虫计划。'],
+      ['宠物呕吐怎么办？', '偶尔呕吐可先禁食 4~6 小时观察；若频繁呕吐、精神萎靡、呕吐物带血或伴随腹泻，请立即来院急诊，不要自行喂药。'],
+      ['夏天可以给狗狗剃光毛吗？', '不建议剃光。被毛有防晒与隔热作用，剃光容易晒伤或中暑。可适当修短，注意避开正午遛狗，随时提供充足饮水。'],
+      ['猫咪总抓沙发怎么办？', '抓挠是猫咪天性。准备足够猫抓板、定期剪指甲，并在沙发喷洒猫咪不喜欢的柑橘味喷雾。更多行为问题可预约行为矫正咨询。'],
+      ['寄养期间会提供反馈吗？', '会。寄养期间每天提供照片与视频反馈，记录进食、排便与活动情况，异常第一时间联系主人。'],
+      ['什么年龄适合做遗传病筛查？', '任何年龄都可以，幼宠 3 月龄后做价值最大。对计划繁育的犬猫，强烈建议先做遗传病基因检测。']
+    ];
+    const faqList = document.getElementById('faqList');
+    faqData.forEach(([q, a]) => {
+      const item = document.createElement('div');
+      item.className = 'faq-item';
+      const btn = document.createElement('button');
+      btn.className = 'faq-q';
+      const qSpan = document.createElement('span');
+      qSpan.textContent = q;
+      const arrow = document.createElement('span');
+      arrow.className = 'faq-arrow';
+      arrow.textContent = '▾';
+      btn.appendChild(qSpan);
+      btn.appendChild(arrow);
+      const ans = document.createElement('div');
+      ans.className = 'faq-a';
+      ans.textContent = a;
+      btn.addEventListener('click', () => item.classList.toggle('open'));
+      item.appendChild(btn);
+      item.appendChild(ans);
+      faqList.appendChild(item);
+    });
+
+    // ===== 在线问答（输入问题即时回复，复用 botReply 关键词库） =====
+    const qaInput = document.getElementById('qaInput');
+    const qaList = document.getElementById('qaList');
+    const qaQuick = document.getElementById('qaQuick');
+
+    function addQaItem(question, answer) {
+      const item = document.createElement('div');
+      item.className = 'qa-item';
+      const q = document.createElement('div');
+      q.className = 'qa-q';
+      q.textContent = '问：' + question;
+      const a = document.createElement('div');
+      a.className = 'qa-a';
+      a.textContent = '答：' + answer;
+      item.appendChild(q);
+      item.appendChild(a);
+      qaList.appendChild(item);
+      qaList.scrollTop = qaList.scrollHeight;
+    }
+
+    function askQuestion(text) {
+      const q = String(text || '').trim();
+      if (!q) return false;
+      const empty = qaList.querySelector('.qa-empty');
+      if (empty) empty.remove();
+      addQaItem(q, botReply(q));
+      qaInput.value = '';
+      return true;
+    }
+
+    document.getElementById('qaAskBtn').addEventListener('click', () => {
+      if (!askQuestion(qaInput.value)) alert('请先输入您想咨询的问题');
+    });
+    qaInput.addEventListener('keydown', e => { if (e.key === 'Enter') askQuestion(qaInput.value); });
+    qaQuick.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-q]');
+      if (btn) askQuestion(btn.dataset.q);
+    });
+    document.getElementById('qaClear').addEventListener('click', () => {
+      qaList.textContent = '';
+      const p = document.createElement('p');
+      p.className = 'qa-empty';
+      p.textContent = '还没有提问，试试上方快捷问题或输入您的问题～';
+      qaList.appendChild(p);
+    });
+
+    // ===== 订单查询 =====
+    document.getElementById('trackBtn').addEventListener('click', () => {
+      const no = document.getElementById('trackInput').value.trim();
+      const box = document.getElementById('trackResult');
+      box.textContent = '';
+      box.classList.add('show');
+      if (!no) {
+        const p = document.createElement('p');
+        p.className = 'track-error';
+        p.textContent = '请输入订单号';
+        box.appendChild(p);
+        return;
+      }
+      const orders = JSON.parse(localStorage.getItem('petOrders') || '[]');
+      const found = orders.find(o => o.orderNo === no);
+      if (!found) {
+        const p = document.createElement('p');
+        p.className = 'track-error';
+        p.textContent = '未找到该订单，请核对订单号（可先在洗护预约完成一笔支付）';
+        box.appendChild(p);
+        return;
+      }
+      const card = document.createElement('div');
+      card.className = 'track-card';
+      const status = document.createElement('span');
+      status.className = 'track-status';
+      status.textContent = '✓ ' + (found.status || '已支付');
+      card.appendChild(status);
+      [['订单号', found.orderNo], ['宠物', found.pet + '（' + found.petType + '）'],
+       ['套餐', found.package], ['预约时间', found.date + ' ' + found.time],
+       ['金额', '¥' + found.price], ['联系人', found.name]].forEach(([k, v]) => {
+        const line = document.createElement('div');
+        line.className = 'track-line';
+        line.textContent = k + '：' + v;
+        card.appendChild(line);
+      });
+      box.appendChild(card);
+    });
+
+    // ===== 在线智能客服 =====
+    const chatFab = document.getElementById('chatFab');
+    const chatPanel = document.getElementById('chatPanel');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+
+    function addChatMsg(text, who) {
+      const m = document.createElement('div');
+      m.className = 'chat-msg ' + who;
+      m.textContent = text;
+      chatBody.appendChild(m);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+    addChatMsg('您好！我是暖爪小助手 🐾 可以问我疫苗、洗护、营业时间、预约等问题～', 'bot');
+
+    function botReply(text) {
+      if (/急诊|抢救|吐血|抽搐|昏迷|中毒/.test(text)) return '紧急情况请直接拨打急诊专线 400-888-1234 转急诊，或立即到院，急诊 24 小时值守。';
+      if (/疫苗|打针|免疫/.test(text)) return '核心疫苗幼宠需接种 3 次，之后每年加强一次。详情见「养护问答」或到院咨询医生。';
+      if (/洗护|洗澡|美容|价格|多少钱|套餐/.test(text)) return '洗护有基础 ¥68、精致 ¥128、SPA ¥198 三档，点击「美容洗护」服务卡可直接跳到预约下单哦。';
+      if (/寄养|托管|出行|出差/.test(text)) return '寄养为独立猫狗分区、恒温环境，每日提供照片视频反馈，可在「预约挂号」选择寄养托管预约。';
+      if (/驱虫|虫子|跳蚤/.test(text)) return '体外驱虫建议每月一次，体内驱虫每 3 个月一次，常出门的宠物更应规律驱虫。';
+      if (/绝育|绝孕/.test(text)) return '建议 6~8 月龄绝育，可降低生殖系统疾病风险，术前需完成基础体检，可预约挂号咨询。';
+      if (/呕吐|拉稀|腹泻|不吃东西/.test(text)) return '偶尔呕吐可先禁食 4~6 小时观察；频繁呕吐或精神萎靡请立即来院，勿自行喂药。';
+      if (/体检|检查/.test(text)) return '幼宠到家 1~2 周内建议首次体检，成年宠物建议每年一次全面体检，可在服务卡片点击预约。';
+      if (/牙|口臭|洁牙/.test(text)) return '建议每年一次专业洁牙检查，平时用宠物牙膏每周刷牙 2~3 次。';
+      if (/行为|咬人|拆家|吠叫|训练/.test(text)) return '行为问题可通过科学正向训练改善，可点击名医白露顾问的卡片直接预约行为矫正。';
+      if (/医生|专家|主任|医师/.test(text)) return '我们有 12 位执业专家，点击任意名医卡片即可直接预约对应医生面诊。';
+      if (/营养|减肥|肥胖|吃什么|粮食/.test(text)) return '营养科提供体况评估与处方膳食设计，可预约临床营养师季安然医生。';
+      if (/时间|营业|几点|开门/.test(text)) return '营业时间 09:00 - 21:00，急诊 24 小时值守。地址：幸福路 88 号。';
+      if (/预约|挂号|面诊|看病/.test(text)) return '可在「预约挂号」或「洗护预约」提交信息，也可直接点击服务卡片或专家卡片快捷跳转。';
+      if (/订单|查询|进度/.test(text)) return '在「订单查询」输入订单号即可查看状态，订单号形如 MZ1234567890。';
+      if (/电话|联系|地址/.test(text)) return '电话 400-888-1234，地址幸福路 88 号，欢迎随时联系～';
+      if (/你好|您好|hi|hello/.test(text)) return '您好呀！有什么可以帮您和毛孩子的吗？😊';
+      return '抱歉，我还没学会这个问题～可以试试问「疫苗」「洗护」「营业时间」「预约」，或拨打 400-888-1234 咨询人工。';
+    }
+
+    function sendChat() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addChatMsg(text, 'user');
+      chatInput.value = '';
+      setTimeout(() => addChatMsg(botReply(text), 'bot'), 300);
+    }
+    chatFab.addEventListener('click', () => chatPanel.classList.toggle('show'));
+    document.getElementById('chatSend').addEventListener('click', sendChat);
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+
+    // ===== 回到顶部 =====
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('show', window.scrollY > 400);
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ===== 账号登录系统（演示版，数据存储于 localStorage） =====
+    const USERS_KEY = 'petUsers';
+    const SESSION_KEY = 'petSession';
+    const authModal = document.getElementById('authModal');
+    const authMsg = document.getElementById('authMsg');
+    const authSubmit = document.getElementById('authSubmit');
+    let authMode = 'login';
+
+    // 简单哈希（仅用于演示，真实项目必须用后端 bcrypt 等加密）
+    function hashPwd(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) h = ((h << 5) + h) + str.charCodeAt(i);
+      return String(h >>> 0);
+    }
+    function loadUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); }
+      catch (e) { return {}; }
+    }
+    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+    function getSession() { return localStorage.getItem(SESSION_KEY) || ''; }
+    function setSession(u) { if (u) localStorage.setItem(SESSION_KEY, u); else localStorage.removeItem(SESSION_KEY); }
+
+    // 初始化默认演示账号 admin / 123456
+    const users = loadUsers();
+    if (!users.admin) { users.admin = hashPwd('123456'); saveUsers(users); }
+
+    function renderAuth() {
+      const area = document.getElementById('authArea');
+      const cur = getSession();
+      area.textContent = '';
+      if (cur) {
+        const span = document.createElement('span');
+        span.className = 'auth-user';
+        span.textContent = '👤 ' + cur;
+        const btn = document.createElement('button');
+        btn.className = 'auth-logout';
+        btn.textContent = '退出';
+        btn.addEventListener('click', () => {
+          setSession('');
+          renderAuth();
+          renderMyOrders();
+        });
+        area.appendChild(span);
+        area.appendChild(btn);
+      } else {
+        const btn = document.createElement('button');
+        btn.className = 'auth-login-btn';
+        btn.textContent = '登录 / 注册';
+        btn.addEventListener('click', () => openAuth('login'));
+        area.appendChild(btn);
+      }
+      document.getElementById('myOrders').classList.toggle('show', !!cur);
+      document.getElementById('pets').classList.toggle('show', !!cur);
+      document.getElementById('profile').classList.toggle('show', !!cur);
+      renderMyOrders();
+      renderPets();
+      renderUserReviews();
+    }
+
+    // ===== 深色模式切换（本地记忆偏好） =====
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('themeBtn').textContent = dark ? '☀️ 浅色' : '🌙 深色';
+      localStorage.setItem('petTheme', dark ? 'dark' : 'light');
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark'));
+    });
+    applyTheme(localStorage.getItem('petTheme') === 'dark');
+
+    // ===== 宠物档案（按登录账号分别存储） =====
+    function petStoreKey() { return 'petProfiles_' + (getSession() || 'guest'); }
+    function loadPets() {
+      try { return JSON.parse(localStorage.getItem(petStoreKey()) || '[]'); }
+      catch (e) { return []; }
+    }
+    function savePets(list) { localStorage.setItem(petStoreKey(), JSON.stringify(list)); }
+
+    function renderPets() {
+      const box = document.getElementById('petList');
+      box.textContent = '';
+      const pets = loadPets();
+      if (pets.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'order-empty';
+        p.textContent = '还没有宠物档案，填写上方信息为毛孩子建一个吧～';
+        box.appendChild(p);
+        return;
+      }
+      pets.forEach((pet, idx) => {
+        const item = document.createElement('div');
+        item.className = 'pet-item';
+        const title = document.createElement('strong');
+        title.textContent = '🐾 ' + pet.name + '（' + pet.breed + '）';
+        item.appendChild(title);
+        const line = document.createElement('div');
+        line.textContent = '年龄：' + pet.age + '　体重：' + pet.weight;
+        item.appendChild(line);
+        if (pet.note) {
+          const note = document.createElement('div');
+          note.textContent = '备注：' + pet.note;
+          item.appendChild(note);
+        }
+        const del = document.createElement('button');
+        del.className = 'pet-del';
+        del.textContent = '删除';
+        del.addEventListener('click', () => {
+          const list = loadPets();
+          list.splice(idx, 1);
+          savePets(list);
+          renderPets();
+        });
+        item.appendChild(del);
+        box.appendChild(item);
+      });
+    }
+
+    document.getElementById('pfAddBtn').addEventListener('click', () => {
+      const msg = document.getElementById('pfMsg');
+      const name = document.getElementById('pfName').value.trim();
+      const breed = document.getElementById('pfBreed').value.trim();
+      if (!name || !breed) {
+        msg.textContent = '✗ 请填写宠物名字和品种';
+        msg.className = 'key-msg error';
+        return;
+      }
+      const list = loadPets();
+      list.push({
+        name: name,
+        breed: breed,
+        age: document.getElementById('pfAge').value.trim() || '未知',
+        weight: document.getElementById('pfWeight').value.trim() || '未知',
+        note: document.getElementById('pfNote').value.trim()
+      });
+      savePets(list);
+      document.getElementById('petForm').reset();
+      msg.textContent = '✓ 档案已保存';
+      msg.className = 'key-msg ok';
+      renderPets();
+    });
+
+    // ===== 个人中心：改密码 / 清数据 / 注销 =====
+    document.getElementById('cpBtn').addEventListener('click', () => {
+      const msg = document.getElementById('cpMsg');
+      const cur = getSession();
+      const oldPwd = document.getElementById('cpOld').value;
+      const newPwd = document.getElementById('cpNew').value;
+      const users = loadUsers();
+      if (users[cur] !== hashPwd(oldPwd)) {
+        msg.textContent = '✗ 当前密码不正确';
+        msg.className = 'key-msg error';
+        return;
+      }
+      if (newPwd.length < 4) {
+        msg.textContent = '✗ 新密码至少 4 位';
+        msg.className = 'key-msg error';
+        return;
+      }
+      users[cur] = hashPwd(newPwd);
+      saveUsers(users);
+      document.getElementById('cpOld').value = '';
+      document.getElementById('cpNew').value = '';
+      msg.textContent = '✓ 密码已修改，下次登录请使用新密码';
+      msg.className = 'key-msg ok';
+    });
+
+    document.getElementById('clearMyOrders').addEventListener('click', () => {
+      if (!confirm('确定清空当前账号的全部预约订单吗？')) return;
+      const cur = getSession();
+      const orders = JSON.parse(localStorage.getItem('petOrders') || '[]');
+      localStorage.setItem('petOrders', JSON.stringify(orders.filter(o => o.owner !== cur)));
+      document.getElementById('dataMsg').textContent = '✓ 已清空我的订单';
+      document.getElementById('dataMsg').className = 'key-msg ok';
+      renderMyOrders();
+    });
+    document.getElementById('clearMyPets').addEventListener('click', () => {
+      if (!confirm('确定清空当前账号的全部宠物档案吗？')) return;
+      savePets([]);
+      document.getElementById('dataMsg').textContent = '✓ 已清空宠物档案';
+      document.getElementById('dataMsg').className = 'key-msg ok';
+      renderPets();
+    });
+    document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+      if (!confirm('注销将删除本账号及其订单、档案，确定继续吗？')) return;
+      const cur = getSession();
+      const users = loadUsers();
+      delete users[cur];
+      saveUsers(users);
+      const orders = JSON.parse(localStorage.getItem('petOrders') || '[]');
+      localStorage.setItem('petOrders', JSON.stringify(orders.filter(o => o.owner !== cur)));
+      localStorage.removeItem(petStoreKey());
+      setSession('');
+      renderAuth();
+    });
+
+    // ===== 用户评价提交与展示 =====
+    function loadUserReviews() {
+      try { return JSON.parse(localStorage.getItem('petReviews') || '[]'); }
+      catch (e) { return []; }
+    }
+    function starsText(n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+
+    function renderUserReviews() {
+      const grid = document.getElementById('reviewGrid');
+      grid.querySelectorAll('.review-card[data-user]').forEach(el => el.remove());
+      loadUserReviews().slice().reverse().forEach(rv => {
+        const card = document.createElement('div');
+        card.className = 'review-card';
+        card.dataset.user = '1';
+        const stars = document.createElement('div');
+        stars.className = 'review-stars';
+        stars.textContent = starsText(rv.stars);
+        const text = document.createElement('p');
+        text.className = 'review-text';
+        text.textContent = rv.text;
+        const author = document.createElement('div');
+        author.className = 'review-author';
+        const avatar = document.createElement('div');
+        avatar.className = 'review-avatar';
+        avatar.textContent = '🐾';
+        const info = document.createElement('div');
+        const name = document.createElement('strong');
+        name.textContent = rv.user;
+        info.appendChild(name);
+        info.appendChild(document.createTextNode(rv.service || '就诊体验'));
+        author.appendChild(avatar);
+        author.appendChild(info);
+        card.appendChild(stars);
+        card.appendChild(text);
+        card.appendChild(author);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('rvSubmit').addEventListener('click', () => {
+      const msg = document.getElementById('rvMsg');
+      const cur = getSession();
+      if (!cur) {
+        msg.textContent = '请先登录后再提交评价';
+        msg.className = 'key-msg error';
+        openAuth('login');
+        return;
+      }
+      const text = document.getElementById('rvText').value.trim();
+      if (text.length < 10 || text.length > 200) {
+        msg.textContent = '✗ 评价内容需为 10~200 字';
+        msg.className = 'key-msg error';
+        return;
+      }
+      const list = loadUserReviews();
+      list.push({
+        user: cur,
+        stars: Number(document.getElementById('rvStars').value),
+        service: document.getElementById('rvService').value,
+        text: text
+      });
+      localStorage.setItem('petReviews', JSON.stringify(list));
+      document.getElementById('rvText').value = '';
+      msg.textContent = '✓ 评价已提交，感谢分享';
+      msg.className = 'key-msg ok';
+      renderUserReviews();
+    });
+
+    function renderMyOrders() {
+      const cur = getSession();
+      const box = document.getElementById('myOrdersBox');
+      box.textContent = '';
+      if (!cur) return;
+      const orders = JSON.parse(localStorage.getItem('petOrders') || '[]');
+      const mine = orders.filter(o => o.owner === cur);
+      if (mine.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'order-empty';
+        p.style.color = '#6b7c8d';
+        p.textContent = '暂无预约记录，去「洗护预约」下单一单吧～';
+        box.appendChild(p);
+        return;
+      }
+      mine.forEach(o => {
+        const item = document.createElement('div');
+        item.className = 'my-order-item';
+        const lines = [
+          '订单号：' + o.orderNo,
+          '套餐：' + o.package + '　金额：¥' + o.price,
+          '宠物：' + o.pet + '（' + o.petType + '）',
+          '预约时间：' + o.date + ' ' + o.time,
+          '状态：' + (o.status || '已支付')
+        ];
+        lines.forEach(t => {
+          const div = document.createElement('div');
+          div.textContent = t;
+          item.appendChild(div);
+        });
+        box.appendChild(item);
+      });
+    }
+
+    function openAuth(mode) {
+      authMode = mode;
+      authMsg.textContent = '';
+      authMsg.className = 'auth-msg';
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+      authSubmit.textContent = mode === 'login' ? '登录' : '注册并登录';
+      authModal.classList.add('show');
+    }
+    document.getElementById('authClose').addEventListener('click', () => authModal.classList.remove('show'));
+    authModal.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.remove('show'); });
+    document.getElementById('tabLogin').addEventListener('click', () => openAuth('login'));
+    document.getElementById('tabRegister').addEventListener('click', () => openAuth('register'));
+
+    authSubmit.addEventListener('click', () => {
+      const name = document.getElementById('authUser').value.trim();
+      const pwd = document.getElementById('authPwd').value;
+      const u = loadUsers();
+      if (!name || !pwd) { authMsg.textContent = '请输入账号和密码'; authMsg.className = 'auth-msg error'; return; }
+      if (authMode === 'register') {
+        if (u[name]) { authMsg.textContent = '该账号已存在，请直接登录'; authMsg.className = 'auth-msg error'; return; }
+        u[name] = hashPwd(pwd);
+        saveUsers(u);
+        setSession(name);
+        authMsg.textContent = '注册成功，欢迎 ' + name;
+        authMsg.className = 'auth-msg ok';
+        setTimeout(() => { authModal.classList.remove('show'); renderAuth(); }, 600);
+      } else {
+        if (!u[name] || u[name] !== hashPwd(pwd)) {
+          authMsg.textContent = '账号或密码错误'; authMsg.className = 'auth-msg error'; return;
+        }
+        setSession(name);
+        authMsg.textContent = '登录成功，欢迎 ' + name;
+        authMsg.className = 'auth-msg ok';
+        setTimeout(() => { authModal.classList.remove('show'); renderAuth(); }, 600);
+      }
+    });
+    document.getElementById('authPwd').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') authSubmit.click();
+    });
+    renderAuth();
+  </script>
+</body>
+</html>

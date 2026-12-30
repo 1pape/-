@@ -1,0 +1,380 @@
+{
+  "tool": "pet-clinic-static-scanner",
+  "tool_version": "1.0.0",
+  "timestamp": "2026-12-30 15:47:31",
+  "root": "C:\\Users\\宇1830\\CodeBuddy\\20261207100808",
+  "scope": {
+    "file_count": 35,
+    "extensions": [
+      ".html",
+      ".js",
+      ".json",
+      ".md",
+      ".py",
+      ".vbs"
+    ],
+    "excluded_dirs": [
+      ".codebuddy",
+      ".git",
+      "__pycache__",
+      "build",
+      "dist",
+      "node_modules"
+    ],
+    "excluded_files": [
+      "scan-output.json",
+      "scan.py",
+      "安全扫描报告.md"
+    ],
+    "dependency_manifests": []
+  },
+  "categories": {
+    "SAST": 0,
+    "SCA": 0,
+    "密钥扫描": 34,
+    "提示词注入": 0
+  },
+  "blocking_count": 0,
+  "findings": [
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "docs/04-项目架构及技术选型.md",
+      "line": 84,
+      "detail": "演示凭证 pet2026：- **决策**：`DEMO_KEY='pet2026'`、`DELETE_KEY='del888'`、默认账号 `admin/123456` 放前端常量区并标注\"仅演示\"；`hashPwd` 采用 djb2 演示哈希",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "docs/04-项目架构及技术选型.md",
+      "line": 84,
+      "detail": "演示凭证 del888：- **决策**：`DEMO_KEY='pet2026'`、`DELETE_KEY='del888'`、默认账号 `admin/123456` 放前端常量区并标注\"仅演示\"；`hashPwd` 采用 djb2 演示哈希",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "index.html",
+      "line": 1818,
+      "detail": "演示凭证 pet2026：const DEMO_KEY = 'pet2026';   // 一级：查看密钥",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "index.html",
+      "line": 1819,
+      "detail": "演示凭证 del888：const DELETE_KEY = 'del888';  // 二级：删除密码（真实项目中绝不能写在前端）",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "index.html",
+      "line": 2147,
+      "detail": "演示凭证 123456：if (!users.admin) { users.admin = hashPwd('123456'); saveUsers(users); }",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "skills/pet-clinic-web-builder/references/code-map.md",
+      "line": 7,
+      "detail": "演示凭证 pet2026：| `DEMO_KEY = 'pet2026'` | `index.html` 管理员区块 | 一级查看密钥（演示） |",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "skills/pet-clinic-web-builder/references/code-map.md",
+      "line": 8,
+      "detail": "演示凭证 del888：| `DELETE_KEY = 'del888'` | `index.html` 管理员区块 | 二级删除密码（演示） |",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "skills/pet-clinic-web-builder/SKILL.md",
+      "line": 49,
+      "detail": "演示凭证 pet2026：1. 演示常量集中在 `index.html` 脚本顶部：`const DEMO_KEY = 'pet2026'; const DELETE_KEY = 'del888';`，并标注\"仅演示\"。",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "skills/pet-clinic-web-builder/SKILL.md",
+      "line": 49,
+      "detail": "演示凭证 del888：1. 演示常量集中在 `index.html` 脚本顶部：`const DEMO_KEY = 'pet2026'; const DELETE_KEY = 'del888';`，并标注\"仅演示\"。",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.js",
+      "line": 2,
+      "detail": "演示凭证 pet2026：const DEMO_KEY = 'pet2026';",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.js",
+      "line": 3,
+      "detail": "演示凭证 del888：const DELETE_KEY = 'del888';",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 29,
+      "detail": "演示凭证 pet2026：assert.equal(core.checkViewKey('pet2026'), true);",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 37,
+      "detail": "演示凭证 pet2026：assert.equal(core.checkDeleteKey('pet2026'), false);",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 35,
+      "detail": "演示凭证 del888：assert.equal(core.checkDeleteKey('del888'), true);",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 18,
+      "detail": "演示凭证 123456：assert.equal(core.validatePayPassword('123456'), true);",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 107,
+      "detail": "演示凭证 123456：assert.notEqual(core.hashPwd('123456'), '123456');",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 108,
+      "detail": "演示凭证 123456：assert.equal(core.hashPwd('123456'), core.hashPwd('123456'));",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 109,
+      "detail": "演示凭证 123456：assert.notEqual(core.hashPwd('123456'), core.hashPwd('654321'));",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 113,
+      "detail": "演示凭证 123456：const users = { admin: core.hashPwd('123456') };",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 114,
+      "detail": "演示凭证 123456：assert.equal(core.verifyLogin(users, 'admin', '123456'), true);",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/core.test.js",
+      "line": 116,
+      "detail": "演示凭证 123456：assert.equal(core.verifyLogin(users, 'nobody', '123456'), false);",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 8,
+      "detail": "演示凭证 pet2026：DEMO_KEY = 'pet2026'",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 113,
+      "detail": "演示凭证 pet2026：self.assertTrue(check_view_key('pet2026'))",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 119,
+      "detail": "演示凭证 pet2026：self.assertFalse(check_delete_key('pet2026'))",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 9,
+      "detail": "演示凭证 del888：DELETE_KEY = 'del888'",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 117,
+      "detail": "演示凭证 del888：self.assertTrue(check_delete_key('del888'))",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 105,
+      "detail": "演示凭证 123456：self.assertTrue(validate_pay_password('123456'))",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 183,
+      "detail": "演示凭证 123456：users = {'admin': hash_pwd('123456')}",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 184,
+      "detail": "演示凭证 123456：self.assertTrue(verify_login(users, 'admin', '123456'))",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 186,
+      "detail": "演示凭证 123456：self.assertFalse(verify_login(users, 'nobody', '123456'))",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "tests/test_core.py",
+      "line": 187,
+      "detail": "演示凭证 123456：self.assertNotEqual(hash_pwd('123456'), '123456')",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "新动物医院.html",
+      "line": 1806,
+      "detail": "演示凭证 pet2026：const DEMO_KEY = 'pet2026';   // 一级：查看密钥",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "新动物医院.html",
+      "line": 1807,
+      "detail": "演示凭证 del888：const DELETE_KEY = 'del888';  // 二级：删除密码（真实项目中绝不能写在前端）",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    },
+    {
+      "category": "密钥扫描",
+      "rule": "SEC-DEMO",
+      "name": "演示凭证",
+      "severity": "低（教学演示）",
+      "file": "新动物医院.html",
+      "line": 2135,
+      "detail": "演示凭证 123456：if (!users.admin) { users.admin = hashPwd('123456'); saveUsers(users); }",
+      "advice": "仅教学用途；真实项目须移至后端并启用服务端鉴权"
+    }
+  ]
+}
